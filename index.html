@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Los Olivos · Ventas</title>
+<meta name="claude:search" content="App de celular para seguir una botillería: ventas del día, medios de pago, vendedores, efectivo de caja, actividad de cada vendedor con filtros y alertas de stock. Pantalla tipo app con pestañas abajo, en colores oliva y beige. Incluye un modo demostración con datos de ejemplo.">
+<meta name="theme-color" content="#5C6B2E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Los Olivos">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F3ECE0,#17120D);--card:light-dark(#FFFBF4,#231C15);--ink:light-dark(#2E2117,#F1E8DA);--sub:light-dark(#6B5A4A,#BBA994);--line:light-dark(#E4D8C4,#3A2F25);--ol:#5C6B2E;--ol2:light-dark(#3F4A1E,#B9C77F);--ol-s:light-dark(#E6E6CF,#2E3519);--cl:#A4532B;--cl-s:light-dark(#F6DFC9,#3D2518);--am:light-dark(#F6E7C8,#3B2F14);--am2:light-dark(#8A5A0B,#E9B85A);--rd:light-dark(#F5D9D2,#401E19);--rd2:light-dark(#A3392B,#F0907F);--ok:light-dark(#3F4A1E,#B9C77F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--ol);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--ol);color:#FFFBF4;padding:calc(env(safe-area-inset-top) + 10px) 18px 12px;display:flex;align-items:center;gap:12px}
+header h1{font:600 21px/1.1 Georgia,"Times New Roman",serif;margin:0;flex:1}
+header small{display:block;font:500 12px/1.3 -apple-system,sans-serif;opacity:.85;margin-top:3px}
+.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,251,244,.14);color:#FFFBF4}
+.ic svg{width:21px;height:21px}
+main{padding:14px 14px calc(96px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+</style>
+<header>
+  <div style="flex:1"><h1 id="tit">Los Olivos</h1><small id="estado">Cargando…</small></div>
+  <button class="ic" id="recargar" aria-label="Actualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+  <button class="ic" id="btn-ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</header>
+
+<style>
+.hero{background:var(--ol);color:#FFFBF4;margin:-14px -14px 14px;padding:4px 20px 22px;border-radius:0 0 26px 26px}
+.hero .lb{font-size:14px;opacity:.85}
+.hero .big{font:700 46px/1.05 Georgia,serif;letter-spacing:-.5px;margin:2px 0 6px}
+.hero .row{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(255,251,244,.16);font-size:13px;font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.card h2{font:600 17px/1.2 -apple-system,sans-serif;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h2 span{font-size:13px;font-weight:500;color:var(--sub)}
+.bar{margin:9px 0}.bar .t{display:flex;justify-content:space-between;font-size:15px;gap:8px}
+.bar .t b{font-weight:600}.bar .t i{font-style:normal;color:var(--sub);font-size:13px}
+.bar .r{height:9px;border-radius:9px;background:var(--line);margin-top:5px;overflow:hidden}
+.bar .r div{height:100%;border-radius:9px;background:var(--ol)}
+.cols{display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:6px}
+.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--sub)}
+.cols span{width:100%;border-radius:6px 6px 2px 2px;background:var(--ol-s);min-height:3px}
+.cols .hoy span{background:var(--ol)}.cols .hoy{color:var(--ink);font-weight:600}
+.li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.li:first-of-type{border-top:0}
+.li .h{color:var(--sub);font-size:13px;width:44px;flex:none;padding-top:1px}
+.li .m{flex:1}.li .m small{display:block;color:var(--sub);font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.li .v{font-weight:600;white-space:nowrap}
+.kv{display:flex;justify-content:space-between;padding:6px 0;font-size:15px;gap:10px}
+.kv.tot{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font-weight:600;font-size:17px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.mini .n{font:700 24px/1.1 Georgia,serif}.mini .l{font-size:13px;color:var(--sub)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--ol-s);color:var(--ol2)}
+.pill.am{background:var(--am);color:var(--am2)}.pill.rd{background:var(--rd);color:var(--rd2)}
+.vacio{color:var(--sub);font-size:15px;padding:6px 0}
+.aviso{background:var(--am);color:var(--am2);border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.aviso.rd{background:var(--rd);color:var(--rd2)}
+</style>
+<main id="app"></main>
+
+<style>
+.scroll{overflow-x:auto;display:flex;gap:8px;padding:2px 0 10px;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.f{flex:none;min-height:38px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:500}
+.f.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.busca{width:100%;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px;margin-bottom:10px}
+.per{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left;width:100%}
+.per.on{border:2px solid var(--ol)}
+.per b{display:block;font-size:15px}.per small{display:block;color:var(--sub);font-size:13px;line-height:1.4}
+.act{display:flex;gap:10px;padding:10px 12px;border-radius:12px;margin:4px -12px;font-size:15px}
+.act.rv{background:var(--am)}.act.rj{background:var(--rd)}
+.act .h{color:var(--sub);font-size:13px;width:44px;flex:none;padding-top:1px}
+.act .m{flex:1}.act .m b{font-weight:600}.act .m small{display:block;color:var(--sub);font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.dia{font:600 13px/1 -apple-system,sans-serif;color:var(--sub);margin:14px 0 4px}
+</style>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--sub);min-height:50px;justify-content:center;border-radius:12px;position:relative}
+nav button svg{width:24px;height:24px}
+nav button.on{color:var(--ol2)}
+nav .bd{position:absolute;top:3px;left:calc(50% + 6px);background:var(--cl);color:#fff;font-size:10px;line-height:16px;min-width:16px;padding:0 4px;border-radius:9px}
+</style>
+<nav id="tabs">
+  <button data-v="hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Hoy</button>
+  <button data-v="actividad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Actividad</button>
+  <button data-v="caja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M7 10V5h10v5M8 15h8"/></svg>Caja</button>
+  <button data-v="stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 21 7.5v9L12 21 3 16.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>Stock</button>
+</nav>
+
+<style>
+.entrar{max-width:440px;margin:0 auto;padding-top:8px}
+.entrar .logo{width:84px;height:84px;border-radius:22px;background:var(--ol);display:grid;place-items:center;margin:18px auto 12px}
+.entrar h2{font:700 30px/1.1 Georgia,serif;text-align:center;margin:0 0 6px}
+.entrar p{text-align:center;color:var(--sub);margin:0 0 18px}
+label.c{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+.in{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+.btn{display:block;width:100%;min-height:52px;border-radius:16px;background:var(--ol);color:#FFFBF4;font-weight:600;font-size:17px;margin-top:16px}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.err{color:var(--rd2);font-size:14px;margin-top:10px;min-height:20px}
+.nota{font-size:13px;color:var(--sub);margin-top:14px;line-height:1.45}
+</style>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clp = n => "$" + Math.round(Number(n) || 0).toLocaleString("es-CL");
+const leer = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const guardar = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const hoyIso = () => iso(new Date());
+const masDias = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
+const fechaCorta = s => { const [y, m, d] = String(s).split("-"); return `${d}/${m}`; };
+const enApp = /LosOlivosApp/.test(navigator.userAgent);   // abierta dentro de la app del iPhone
+const esRed = x => x instanceof TypeError || /failed to fetch|load failed|networkerror|network connection/i.test(String(x?.message || x));
+const enVista = () => !enApp && !/github\.io$/.test(location.hostname) && /claude/i.test(location.hostname + " " + document.referrer + " " + navigator.userAgent);
+const MSG_RED = () => enVista()
+  ? "Esta vista previa de Claude no puede conectarse a la nube: aquí solo funciona «Ver demostración». Abre la app desde tu dirección de GitHub Pages."
+  : "No se pudo conectar con la nube. Revisa: 1) la dirección de Supabase (https://xxxx.supabase.co), 2) que haya internet, 3) si estás en la vista previa de Claude, ahí solo funciona la demostración.";
+function normalizarUrl(u) {
+  u = String(u || "").trim().replace(/\s+/g, "");
+  const panel = u.match(/supabase\.com\/dashboard\/project\/([a-z0-9]+)/i);   // pegó la dirección del panel
+  if (panel) return `https://${panel[1].toLowerCase()}.supabase.co`;
+  if (/^[a-z0-9]{15,}$/i.test(u)) return `https://${u.toLowerCase()}.supabase.co`;   // pegó solo el ID del proyecto
+  if (u && !/^https?:\/\//i.test(u)) u = "https://" + u;
+  return u.replace(/\/(rest|auth)\/v1.*$/i, "").replace(/\/+$/, "");
+}
+const DIAS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+const REVISAR = ["Quitó", "Vació", "Abrió el cobro y lo canceló", "Anuló", "Abrió el cajón", "Registró un retiro", "Registró una merma", "Dio de baja", "Modificó", "Cambió permisos", "Cambió una contraseña", "RESTAURÓ", "Intentó", "Contraseña incorrecta", "Credencial no reconocida", "No cobró"];
+
+const st = {
+  cfg: leer("lo_cfg"), ses: leer("lo_ses"), demo: !!leer("lo_demo"),
+  datos: null, actualizado: null, act: [], error: "",
+  vista: ["hoy", "actividad", "caja", "stock", "ajustes"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "hoy",
+  f: Object.assign({ rango: "hoy", revisar: false, persona: "", texto: "", nav: false }, leer("lo_filtros") || {}),
+  borrador: leer("lo_borrador") || {},   // lo escrito en el inicio de sesión (nunca la contraseña)
+};
+
+/* ---------------- conexión con la nube (Supabase) ---------------- */
+async function auth(tipo, cuerpo) {
+  const r = await fetch(`${st.cfg.url}/auth/v1/token?grant_type=${tipo}`, {
+    method: "POST", headers: { apikey: st.cfg.key, "Content-Type": "application/json" }, body: JSON.stringify(cuerpo) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error_description === "Invalid login credentials" ? "Correo o contraseña incorrectos" : (j.error_description || j.msg || "No se pudo entrar"));
+  st.ses = { access: j.access_token, refresh: j.refresh_token, vence: Date.now() + (j.expires_in || 3600) * 1000, correo: j.user?.email || st.ses?.correo || "" };
+  guardar("lo_ses", st.ses);
+}
+async function token() {
+  if (st.ses && Date.now() < st.ses.vence - 60000) return st.ses.access;
+  if (st.ses?.refresh) { await auth("refresh_token", { refresh_token: st.ses.refresh }); return st.ses.access; }
+  throw new Error("login");
+}
+async function api(ruta) {
+  let tok;
+  try { tok = await token(); } catch (e) { throw new Error("login"); }
+  const r = await fetch(st.cfg.url + ruta, { headers: { apikey: st.cfg.key, Authorization: "Bearer " + tok } });
+  if (r.status === 401) { st.ses = null; guardar("lo_ses", null); throw new Error("login"); }
+  if (!r.ok) throw new Error("La nube respondió " + r.status);
+  return r.json();
+}
+function rango() {
+  const r = st.f.rango;
+  if (r === "ayer") return [masDias(-1), masDias(-1)];
+  if (r === "7") return [masDias(-6), hoyIso()];
+  if (r === "30") return [masDias(-29), hoyIso()];
+  return [hoyIso(), hoyIso()];
+}
+async function cargar() {
+  if (st.demo) { st.datos = demoDatos(); st.actualizado = new Date(Date.now() - 60000).toISOString(); st.act = demoAct(); st.error = ""; return pintar(); }
+  if (!st.cfg || !st.ses) { if (!$("#f-entrar")) pintar(); return; }
+  $("#estado").textContent = "Actualizando…";
+  try {
+    const e = await api("/rest/v1/estado?id=eq.local&select=datos,actualizado");
+    st.datos = e[0]?.datos || null; st.actualizado = e[0]?.actualizado || null;
+    await cargarAct(); st.error = "";
+  } catch (err) {
+    if (err.message === "login") { st.ses = null; } else st.error = esRed(err) ? "Sin internet o la nube no responde" : err.message;
+  }
+  pintar();
+}
+async function cargarAct() {
+  if (st.demo) { st.act = demoAct(); return; }
+  const [d1, d2] = rango();
+  st.act = await api(`/rest/v1/actividad?select=*&dia=gte.${d1}&dia=lte.${d2}&order=id.desc&limit=2000`);
+}
+
+/* ---------------- pantallas ---------------- */
+function estadoTexto() {
+  if (st.demo) return ["Demostración · datos de ejemplo", false];
+  if (st.error) return [st.error, true];
+  if (!st.actualizado) return ["Aún no llegan datos del local", true];
+  const min = Math.round((Date.now() - new Date(st.actualizado)) / 60000);
+  if (min < 1) return ["Actualizado recién", false];
+  if (min < 10) return [`Actualizado hace ${min} min`, false];
+  const t = min < 120 ? `${min} min` : `${Math.round(min / 60)} h`;
+  return [`Sin datos nuevos hace ${t}`, true];
+}
+function barras(lista, clave, total) {
+  if (!lista.length) return `<p class="vacio">Sin ventas todavía.</p>`;
+  return lista.map(x => `<div class="bar"><div class="t"><span>${esc(x[clave])}</span><span><b>${clp(x.total)}</b> <i>${x.n} venta${x.n === 1 ? "" : "s"}</i></span></div><div class="r"><div style="width:${total ? Math.max(2, Math.round(x.total / total * 100)) : 0}%"></div></div></div>`).join("");
+}
+function vHoy(d) {
+  const h = d.hoy, total = h.total || 0, hist = d.historial || [], max = Math.max(1, ...hist.map(x => x.total));
+  const varia = h.variacion == null ? "" : `<span class="chip">${h.variacion >= 0 ? "▲" : "▼"} ${Math.abs(Math.round(h.variacion))}% vs. semana pasada</span>`;
+  const t = d.turno ? `<span class="chip">En caja: ${esc(d.turno.vendedor)} desde las ${esc(d.turno.desde)}</span>` : `<span class="chip">Nadie en caja</span>`;
+  const al = d.alertas || {}, nAl = (al.stock_bajo || []).length + (al.por_vencer || []).length + (al.vencidos || []).length;
+  const rev = st.act.filter(esRevisar).filter(a => a.dia === hoyIso()).length;
+  return `<section class="hero"><div class="lb">Vendido hoy</div><div class="big">${clp(total)}</div>
+    <div class="row"><span class="chip">${h.ventas} venta${h.ventas === 1 ? "" : "s"}</span><span class="chip">Ticket ${clp(h.ticket)}</span>${varia}${t}</div></section>
+  <div class="grid2" style="margin-bottom:12px">
+    <button class="mini" data-ir="caja" style="text-align:left"><div class="l">Debe haber en caja</div><div class="n">${clp(d.caja?.esperado)}</div></button>
+    <button class="mini" data-ir="actividad" style="text-align:left"><div class="l">Para revisar hoy</div><div class="n" style="color:${rev ? "var(--am2)" : "inherit"}">${rev}</div></button>
+    <div class="mini"><div class="l">Margen del día</div><div class="n">${clp(h.margen)}</div></div>
+    <button class="mini" data-ir="stock" style="text-align:left"><div class="l">Alertas de stock</div><div class="n" style="color:${nAl ? "var(--cl)" : "inherit"}">${nAl}</div></button>
+  </div>
+  <div class="card"><h2>Medios de pago</h2>${barras(d.pagos || [], "medio", total)}</div>
+  <div class="card"><h2>Por vendedor</h2>${barras(d.vendedores || [], "vendedor", total)}</div>
+  <div class="card"><h2>Últimos 14 días <span>máx. ${clp(max)}</span></h2><div class="cols">${hist.map((x, i) => {
+    const dd = new Date(x.fecha + "T12:00:00"); return `<div class="${i === hist.length - 1 ? "hoy" : ""}" title="${fechaCorta(x.fecha)} ${clp(x.total)}"><span style="height:${Math.round(x.total / max * 100)}%"></span>${dd.getDate()}<br>${DIAS[dd.getDay()][0]}</div>`; }).join("")}</div></div>
+  <div class="card"><h2>Últimas ventas <span>${(d.ultimas_ventas || []).length}</span></h2>${(d.ultimas_ventas || []).slice(0, 15).map(v => `<div class="li"><div class="h">${esc(v.hora)}</div><div class="m">N° ${esc(v.id)} · ${esc(v.vendedor)}<small>${esc(v.medio)}${v.boleta ? " · boleta " + esc(v.boleta) : ""}</small></div><div class="v">${clp(v.total)}</div></div>`).join("") || `<p class="vacio">Sin ventas todavía.</p>`}</div>`;
+}
+function esRevisar(a) { return a.revisar || (a.resultado && a.resultado !== "OK") || REVISAR.some(x => String(a.accion || "").startsWith(x)); }
+function vActividad() {
+  const f = st.f, txt = f.texto.trim().toLowerCase();
+  const base = st.act.filter(a => f.nav || a.categoria !== "Navegación");
+  const personas = {};
+  for (const a of base) {
+    const p = personas[a.usuario || "(sin nombre)"] ||= { n: 0, ventas: 0, quito: 0, cancel: 0, cajon: 0, retiros: 0, rech: 0, anul: 0 };
+    const ac = a.accion || ""; p.n++;
+    if (ac.startsWith("Vendió")) p.ventas++;
+    if (ac.startsWith("Quitó del carrito") || ac.startsWith("Vació")) p.quito++;
+    if (ac.startsWith("Abrió el cobro y lo canceló")) p.cancel++;
+    if (ac.startsWith("Abrió el cajón") && !String(a.detalle || "").startsWith("Venta N°")) p.cajon++;
+    if (ac.startsWith("Registró un retiro")) p.retiros++;
+    if (ac.startsWith("Anuló una venta")) p.anul++;
+    if (a.resultado && a.resultado !== "OK") p.rech++;
+  }
+  const lista = base.filter(a => (!f.persona || (a.usuario || "(sin nombre)") === f.persona) && (!f.revisar || esRevisar(a)) &&
+    (!txt || [a.accion, a.detalle, a.usuario, a.resultado].join(" ").toLowerCase().includes(txt)));
+  const rangos = [["hoy", "Hoy"], ["ayer", "Ayer"], ["7", "7 días"], ["30", "30 días"]];
+  let dia = "", filas = "";
+  for (const a of lista.slice(0, 600)) {
+    if (a.dia !== dia) { dia = a.dia; const dd = new Date(dia + "T12:00:00"); filas += `<div class="dia">${dia === hoyIso() ? "Hoy" : DIAS[dd.getDay()] + " " + fechaCorta(dia)}</div>`; }
+    const cls = a.resultado && a.resultado !== "OK" ? "rj" : (esRevisar(a) ? "rv" : "");
+    filas += `<div class="act ${cls}"><div class="h">${esc(String(a.fecha).slice(11, 16))}</div><div class="m"><b>${esc(a.usuario)}</b> · ${esc(a.accion)}${a.detalle ? `<small>${esc(a.detalle)}</small>` : ""}${a.resultado && a.resultado !== "OK" ? `<small>${esc(a.resultado)}</small>` : ""}</div></div>`;
+  }
+  const nRev = lista.filter(esRevisar).length;
+  return `<div class="scroll">${rangos.map(([k, t]) => `<button class="f ${f.rango === k ? "on" : ""}" data-rango="${k}">${t}</button>`).join("")}
+      <button class="f ${f.revisar ? "on" : ""}" data-tog="revisar">Solo revisar</button><button class="f ${f.nav ? "on" : ""}" data-tog="nav">Ver secciones abiertas</button></div>
+    <input class="busca" id="busca" type="search" placeholder="Buscar producto, boleta, acción…" value="${esc(f.texto)}" autocomplete="off">
+    <div class="grid2" style="margin-bottom:12px">${Object.entries(personas).sort((a, b) => b[1].n - a[1].n).map(([nom, p]) => {
+      const alerta = p.quito + p.cancel + p.cajon + p.rech + p.anul;
+      return `<button class="per ${f.persona === nom ? "on" : ""}" data-per="${esc(nom)}"><b>${esc(nom)}</b><small>${p.ventas} ventas · ${p.n} acciones</small><small style="color:${alerta ? "var(--am2)" : "var(--sub)"}">${p.quito} quitados · ${p.cancel} cancel. · ${p.cajon} cajón${p.retiros ? ` · ${p.retiros} retiros` : ""}${p.anul ? ` · ${p.anul} anul.` : ""}${p.rech ? ` · ${p.rech} rechazos` : ""}</small></button>`; }).join("") || `<p class="vacio">Sin actividad en este periodo.</p>`}</div>
+    <div class="card"><h2>${f.persona ? esc(f.persona) : "Todos"} <span>${lista.length} registros · ${nRev} para revisar</span></h2>${filas || `<p class="vacio">No hay registros con estos filtros.</p>`}</div>`;
+}
+function vCaja(d) {
+  const c = d.caja || {};
+  const dif = c.diferencia == null ? `<span class="pill am">Sin cerrar</span>` : (c.diferencia === 0 ? `<span class="pill">Cuadra</span>` : `<span class="pill rd">${c.diferencia > 0 ? "Sobran " + clp(c.diferencia) : "Faltan " + clp(-c.diferencia)}</span>`);
+  const mov = d.movimientos || [], caj = d.cajon || [], manual = caj.filter(x => x.manual).length;
+  return `<div class="card"><h2>Efectivo de caja hoy ${dif}</h2>
+      <div class="kv"><span>Quedó del día anterior</span><span>${clp(c.fondo)}</span></div>
+      <div class="kv"><span>+ Efectivo recibido</span><span>${clp(c.recibido)}</span></div>
+      <div class="kv"><span>− Vueltos</span><span>${clp(c.vueltos)}</span></div>
+      <div class="kv"><span>+ Ingresos de dinero</span><span>${clp(c.ingresos)}</span></div>
+      <div class="kv"><span>− Retiros de dinero</span><span>${clp(c.retiros)}</span></div>
+      <div class="kv tot"><span>Debe haber en caja</span><span>${clp(c.esperado)}</span></div>
+      ${c.contado != null ? `<div class="kv"><span>Contado al cerrar</span><span>${clp(c.contado)}</span></div>` : ""}</div>
+    <div class="card"><h2>Retiros e ingresos <span>${mov.length}</span></h2>${mov.map(m => `<div class="li"><div class="h">${esc(m.hora)}</div><div class="m">${esc(m.tipo)} · ${esc(m.motivo)}<small>${esc(m.usuario)}${m.anulado ? " · ANULADO" : ""}</small></div><div class="v" style="${m.anulado ? "text-decoration:line-through;color:var(--sub)" : ""}">${m.tipo === "Retiro" ? "−" : "+"}${clp(m.monto)}</div></div>`).join("") || `<p class="vacio">Sin retiros ni ingresos hoy.</p>`}</div>
+    <div class="card"><h2>Aperturas del cajón <span>${manual ? `<span class="pill am">${manual} a mano</span>` : `${caj.length}`}</span></h2>${caj.slice().reverse().map(x => `<div class="li"><div class="h">${esc(x.hora)}</div><div class="m">${esc(x.usuario)}<small>${esc(x.motivo)}</small></div>${x.manual ? `<span class="pill am">A mano</span>` : ""}</div>`).join("") || `<p class="vacio">El cajón no se ha abierto hoy.</p>`}</div>`;
+}
+function vStock(d) {
+  const a = d.alertas || {};
+  const sec = (tit, l, fn, tono) => `<div class="card"><h2>${tit} <span>${l.length ? `<span class="pill ${tono}">${l.length}</span>` : "0"}</span></h2>${l.map(fn).join("") || `<p class="vacio">Nada por ahora.</p>`}</div>`;
+  return sec("Vencidos con stock", a.vencidos || [], x => `<div class="li"><div class="m">${esc(x.nombre)}<small>venció el ${fechaCorta(x.vence)} · ${x.stock} u</small></div><span class="pill rd">hace ${-x.dias} d</span></div>`, "rd")
+    + sec("Por vencer", a.por_vencer || [], x => `<div class="li"><div class="m">${esc(x.nombre)}<small>vence el ${fechaCorta(x.vence)} · ${x.stock} u</small></div><span class="pill am">${x.dias === 0 ? "hoy" : x.dias + " d"}</span></div>`, "am")
+    + sec("Stock bajo", a.stock_bajo || [], x => `<div class="li"><div class="m">${esc(x.nombre)}<small>aviso en ${x.minimo} u</small></div><div class="v" style="color:var(--cl)">${x.stock} u</div></div>`, "am");
+}
+function vAjustes() {
+  const tema = st.datos?.ntfy_tema || "";
+  return `<div class="card"><h2>Cuenta</h2><div class="kv"><span>Conectado a</span><span style="overflow-wrap:anywhere;text-align:right">${st.demo ? "Demostración" : esc(st.cfg?.url || "-")}</span></div>
+      <div class="kv"><span>Usuario</span><span>${st.demo ? "-" : esc(st.ses?.correo || "-")}</span></div>
+      <button class="btn sec" id="salir">${st.demo ? "Salir de la demostración" : "Cerrar sesión"}</button></div>
+    <div class="card"><h2>Avisos al instante</h2><p style="margin:0;font-size:15px">1. Instala <b>ntfy</b> desde la App Store (gratis).<br>2. Toca <b>+</b> y escribe este canal:</p>
+      <p style="font:600 17px/1.3 ui-monospace,Menlo,monospace;background:var(--ol-s);color:var(--ol2);border-radius:12px;padding:12px;margin:10px 0;overflow-wrap:anywhere">${esc(tema || "(se define en el computador: Ajustes › App del celular)")}</p>
+      ${tema ? `<button class="btn sec" id="copiar" style="margin-top:0">Copiar canal</button>` : ""}<p class="nota">3. Permite las notificaciones. Te llega un aviso cuando abren el cajón a mano, anulan una venta, retiran plata, el cierre no cuadra o alguien se equivoca de clave.</p></div>
+    ${enApp ? "" : `<div class="card"><h2>Tener la app en el inicio</h2><p class="nota" style="margin:0">En Safari toca <b>Compartir</b> (cuadrado con flecha) › <b>Agregar a pantalla de inicio</b>. Queda con el ícono de Los Olivos y se abre como app.</p></div>`}
+    <p class="nota" style="text-align:center">Solo lectura: desde aquí no se puede cambiar nada del local.</p>`;
+}
+function vEntrar() {
+  const paso2 = !!st.cfg;
+  return `<div class="entrar"><div class="logo"><img src="apple-touch-icon.png" alt="" width="84" height="84" style="border-radius:22px" onerror="this.remove()"></div>
+    <h2>Los Olivos</h2><p>Ventas, caja y actividad del local en tu celular.</p>
+    <form id="f-entrar" novalidate>
+      ${paso2 ? "" : `<label class="c" for="url">Dirección de Supabase</label><input class="in" id="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://xxxx.supabase.co" value="${esc(st.borrador.url || "")}">
+      <label class="c" for="apikey">Clave pública (anon)</label><input class="in" id="apikey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="eyJhbGciOi…" value="${esc(st.borrador.apikey || "")}">`}
+      <label class="c" for="correo">Tu correo</label><input class="in" id="correo" type="email" autocomplete="username" autocapitalize="off" value="${esc(st.borrador.correo || st.ses?.correo || "")}">
+      <label class="c" for="clave">Tu contraseña</label><input class="in" id="clave" type="password" autocomplete="current-password">
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+    ${paso2 ? `<button class="btn sec" id="cambiar">Cambiar la dirección de la nube</button>` : ""}
+    <button class="btn sec" id="demo">Ver demostración</button>
+    <p class="nota">La dirección y la clave pública están en Supabase › Project Settings › API. La cuenta se crea en Supabase › Authentication › Users (instrucciones en la guía).</p></div>`;
+}
+function pintar() {
+  const dentro = st.demo || (st.cfg && st.ses);
+  $("#tabs").style.display = dentro ? "" : "none";
+  $("#recargar").style.display = dentro ? "" : "none";
+  $("#btn-ajustes").style.display = dentro ? "" : "none";
+  if (!dentro) {
+    $("#estado").textContent = "Inicia sesión";
+    if (!$("#f-entrar")) $("#app").innerHTML = vEntrar();   // si ya está, no se toca: así no se borra lo escrito
+    return;
+  }
+  const [txt, malo] = estadoTexto();
+  $("#estado").textContent = (malo ? "⚠ " : "● ") + txt;
+  $("#tit").textContent = st.vista === "ajustes" ? "Ajustes" : "Los Olivos";
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === st.vista));
+  const rev = st.act.filter(a => a.dia === hoyIso() && esRevisar(a)).length;
+  const tb = document.querySelector('#tabs [data-v="actividad"]'); tb.querySelector(".bd")?.remove();
+  if (rev) tb.insertAdjacentHTML("beforeend", `<span class="bd">${rev > 99 ? "99+" : rev}</span>`);
+  const d = st.datos;
+  let html = "";
+  if (!d && st.vista !== "ajustes" && st.vista !== "actividad") html = `<div class="aviso">Todavía no llegan datos del local. Revisa en el computador de ventas: Administración › Ajustes › App del celular › «Probar y subir ahora».</div>`;
+  else if (st.vista === "actividad") html = vActividad();
+  else if (st.vista === "caja") html = vCaja(d);
+  else if (st.vista === "stock") html = vStock(d);
+  else if (st.vista === "ajustes") html = vAjustes();
+  else html = vHoy(d);
+  if (malo && !st.demo && st.vista !== "ajustes") html = `<div class="aviso ${st.error ? "rd" : ""}">${esc(txt)}. ${st.error ? "Se reintenta solo." : "¿El computador de ventas está apagado o sin internet?"}</div>` + html;
+  $("#app").innerHTML = html;
+}
+
+/* ---------------- eventos ---------------- */
+function ir(v) { st.vista = v; if (location.hash.slice(1) !== v) history.replaceState(null, "", "#" + v); pintar(); scrollTo(0, 0); }
+document.addEventListener("click", async e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.v) return ir(t.dataset.v);
+  if (t.dataset.ir) return ir(t.dataset.ir);
+  if (t.id === "btn-ajustes") return ir("ajustes");
+  if (t.id === "recargar") return cargar();
+  if (t.dataset.rango) { st.f.rango = t.dataset.rango; guardar("lo_filtros", st.f); try { await cargarAct(); } catch (err) { st.error = err.message; } return pintar(); }
+  if (t.dataset.tog) { st.f[t.dataset.tog] = !st.f[t.dataset.tog]; guardar("lo_filtros", st.f); return pintar(); }
+  if (t.dataset.per != null) { st.f.persona = st.f.persona === t.dataset.per ? "" : t.dataset.per; guardar("lo_filtros", st.f); return pintar(); }
+  if (t.id === "demo") { st.demo = true; guardar("lo_demo", true); st.vista = "hoy"; return cargar(); }
+  if (t.id === "cambiar") { st.cfg = null; guardar("lo_cfg", null); $("#app").innerHTML = ""; return pintar(); }
+  if (t.id === "salir") { if (st.demo) { st.demo = false; guardar("lo_demo", null); st.datos = null; st.act = []; } else { st.ses = null; guardar("lo_ses", null); } st.vista = "hoy"; $("#app").innerHTML = ""; return pintar(); }
+  if (t.id === "copiar") { try { await navigator.clipboard.writeText(st.datos.ntfy_tema); t.textContent = "Copiado"; } catch (err) { t.textContent = "Mantén presionado el canal para copiarlo"; } }
+});
+document.addEventListener("submit", async e => {
+  if (e.target.id !== "f-entrar") return;
+  e.preventDefault();
+  const err = $("#err"); err.textContent = "";
+  if (!st.cfg) {
+    const url = normalizarUrl($("#url").value), key = $("#apikey").value.trim().replace(/\s+/g, "");
+    if (url !== $("#url").value) { $("#url").value = url; st.borrador.url = url; guardar("lo_borrador", st.borrador); }
+    if (!/^https:\/\/[^/]+\.[^/]+/.test(url)) { err.textContent = "Escribe la dirección del proyecto: https://xxxx.supabase.co"; return; }
+    if (key.length < 20) { err.textContent = "Pega la clave pública (anon) completa"; return; }
+    st.cfg = { url, key };
+  }
+  const correo = $("#correo").value.trim(), clave = $("#clave").value;
+  if (!correo || !clave) { err.textContent = "Escribe tu correo y tu contraseña"; return; }
+  e.target.querySelector("button[type=submit]").textContent = "Entrando…";
+  try {
+    await auth("password", { email: correo, password: clave }); guardar("lo_cfg", st.cfg);
+    st.borrador = {}; guardar("lo_borrador", null); $("#app").innerHTML = ""; await cargar();
+  }
+  catch (x) {
+    const msg = esRed(x) ? MSG_RED() : x.message;
+    if (!leer("lo_cfg")) st.cfg = null;
+    e.target.querySelector("button[type=submit]").textContent = "Entrar"; $("#clave").value = "";
+    $("#err").textContent = msg; $("#clave").focus();
+  }
+});
+document.addEventListener("input", e => {
+  if (e.target.id !== "busca") return;
+  st.f.texto = e.target.value; guardar("lo_filtros", st.f);
+  const pos = e.target.selectionStart; pintar(); const b = $("#busca"); b.focus(); try { b.setSelectionRange(pos, pos); } catch (x) {}
+});
+document.addEventListener("input", e => {
+  if (["url", "apikey", "correo"].includes(e.target.id)) { st.borrador[e.target.id] = e.target.value.trim(); guardar("lo_borrador", st.borrador); }
+  if (e.target.id && $("#err")) $("#err").textContent = "";
+});
+addEventListener("hashchange", () => { const v = location.hash.slice(1); if (v && v !== st.vista && ["hoy", "actividad", "caja", "stock", "ajustes"].includes(v)) { st.vista = v; pintar(); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) cargar(); });
+setInterval(() => { if (!document.hidden) cargar(); }, 60000);
+addEventListener("claude:export", e => e.detail?.setRows?.("#app", st.act.map(a => ({ Fecha: a.fecha, Persona: a.usuario, "Qué hizo": a.accion, Detalle: a.detalle, Resultado: a.resultado }))));
+
+/* ---------------- demostración ---------------- */
+function demoDatos() {
+  const h = [], base = [182000, 154000, 98000, 121000, 143000, 236000, 268000, 176000, 149000, 104000, 117000, 158000, 241000, 0];
+  for (let i = 13; i >= 0; i--) h.push({ fecha: masDias(-i), ventas: Math.round(base[13 - i] / 5200), total: base[13 - i] });
+  h[13].total = 147450; h[13].ventas = 37;
+  return {
+    ntfy_tema: "losolivos-8f3a21c0d94b7e15",
+    hoy: { fecha: hoyIso(), ventas: 37, total: 147450, neto: 123908, margen: 41230, descuentos: 2100, mermas: 3990, ticket: 3985, variacion: 9 },
+    pagos: [{ medio: "Mercado Pago", n: 22, total: 102940 }, { medio: "Efectivo", n: 14, total: 39510 }, { medio: "Transferencia", n: 1, total: 5000 }],
+    vendedores: [{ vendedor: "Juana Pérez", n: 24, total: 96320 }, { vendedor: "Pedro Soto", n: 13, total: 51130 }],
+    turno: { vendedor: "Juana Pérez", desde: "15:02" },
+    caja: { fondo: 35000, recibido: 52010, vueltos: 12500, ventas: 39510, ingresos: 5000, retiros: 15000, esperado: 64510, contado: null, diferencia: null, cerrado: false },
+    movimientos: [{ hora: "12:40", tipo: "Ingreso", monto: 5000, motivo: "Sencillo / cambio", usuario: "Pedro Soto", anulado: false },
+                  { hora: "13:15", tipo: "Retiro", monto: 15000, motivo: "Pago a proveedor", usuario: "Pedro Soto", anulado: false }],
+    cajon: [{ hora: "10:05", usuario: "Pedro Soto", motivo: "Venta N° 289", manual: false }, { hora: "13:15", usuario: "Pedro Soto", motivo: "Apertura manual", manual: true },
+            { hora: "16:31", usuario: "Juana Pérez", motivo: "Apertura manual", manual: true }, { hora: "16:52", usuario: "Juana Pérez", motivo: "Venta N° 312", manual: false }],
+    ultimas_ventas: [[312, "16:52", "Juana Pérez", "Mercado Pago", 19980, "48213"], [311, "16:44", "Juana Pérez", "Efectivo", 4990, "48212"], [310, "16:37", "Juana Pérez", "Mercado Pago", 12480, "48211"],
+                     [309, "16:20", "Juana Pérez", "Mercado Pago", 3500, "48210"], [308, "16:02", "Juana Pérez", "Efectivo", 8990, "48209"], [307, "14:51", "Pedro Soto", "Transferencia", 5000, "48208"]]
+                     .map(([id, hora, vendedor, medio, total, boleta]) => ({ id, hora, vendedor, medio, total, boleta })),
+    historial: h,
+    alertas: { vencidos: [{ nombre: "Yogurt Soprole frutilla 1L", stock: 3, vence: masDias(-2), dias: -2 }],
+               por_vencer: [{ nombre: "Cerveza Kunstmann Torobayo 330", stock: 18, vence: masDias(4), dias: 4 }, { nombre: "Papas Lays clásicas 250 g", stock: 7, vence: masDias(11), dias: 11 }],
+               stock_bajo: [{ nombre: "Hielo 2 kg", stock: 2, minimo: 10 }, { nombre: "Pisco Mistral 35° 1L", stock: 3, minimo: 6 }, { nombre: "Coca-Cola 1.5 L", stock: 5, minimo: 12 }] },
+  };
+}
+function demoAct() {
+  const hoy = hoyIso(), ayer = masDias(-1);
+  const filas = [
+    [hoy, "16:52", "Juana Pérez", "Ventas", "Vendió · venta N° 312", "Boleta 48213 · 2× Pisco Mistral 35° 1L, 1× Coca-Cola 1.5 L · total $19.980 · pago: Mercado Pago $19.980 transacción MP-7781"],
+    [hoy, "16:49", "Juana Pérez", "Caja", "Quitó del carrito", "Whisky Red Label 750 · tenía 1 u"],
+    [hoy, "16:47", "Juana Pérez", "Caja", "Agregó al carrito", "Whisky Red Label 750 (W0012) · $13.990 · ahora 1 u · con lector o buscador"],
+    [hoy, "16:44", "Juana Pérez", "Ventas", "Vendió · venta N° 311", "Boleta 48212 · 1× Ron Havana Club 3 años · total $4.990 · pago: Efectivo $10.000 · vuelto $5.010"],
+    [hoy, "16:31", "Juana Pérez", "Dinero", "Abrió el cajón de dinero", "Apertura manual · Juana Pérez"],
+    [hoy, "16:20", "Juana Pérez", "Ventas", "Abrió el cobro y lo canceló", "1× Cerveza Escudo six pack · total $5.990", "Cancelado"],
+    [hoy, "15:02", "Juana Pérez", "Caja", "Cambio de vendedor", "Ahora atiende la caja: Juana Pérez · cerró el turno de Pedro Soto (13 venta(s) por $51.130)"],
+    [hoy, "15:01", "(sin identificar)", "Sesión", "Ingreso rechazado a Ventas", "Credencial no reconocida", "Rechazado"],
+    [hoy, "13:44", "Martín", "Productos", "Modificó un producto", "Pisco Mistral 35° 1L: precio: $7.490 → $7.990"],
+    [hoy, "13:15", "Pedro Soto", "Dinero", "Registró un retiro de dinero", "$15.000 · motivo Pago a proveedor"],
+    [hoy, "13:15", "Pedro Soto", "Dinero", "Abrió el cajón de dinero", "Apertura manual · Pedro Soto"],
+    [hoy, "12:40", "Pedro Soto", "Dinero", "Registró un ingreso de dinero", "$5.000 · motivo Sencillo / cambio"],
+    [hoy, "10:05", "Pedro Soto", "Ventas", "Vendió · venta N° 289", "Boleta 48190 · 1× Vino Santa Rita 120 · total $3.990 · pago: Efectivo $3.990"],
+    [hoy, "09:00", "Pedro Soto", "Sesión", "Inició sesión", "Pedro Soto entró a Ventas"],
+    [ayer, "22:10", "Juana Pérez", "Caja", "Guardó el cuadre de efectivo", "quedó del día anterior $30.000 · debía haber $35.500 · contado $35.000 · diferencia $-500"],
+    [ayer, "21:58", "Juana Pérez", "Ventas", "Anuló una venta", "Venta N° 271 · motivo: se cobró dos veces"],
+    [ayer, "18:30", "Pedro Soto", "Caja", "Vació la boleta (venta descartada)", "2× Cerveza Cristal lata 470 · total $2.380"],
+  ];
+  return filas.map((f, i) => ({ id: 1000 - i, dia: f[0], fecha: `${f[0]} ${f[1]}:00`, usuario: f[2], categoria: f[3], accion: f[4], detalle: f[5], resultado: f[6] || "OK", area: "Ventas" }))
+    .filter(a => { const [d1, d2] = rango(); return a.dia >= d1 && a.dia <= d2; });
+}
+
+/* ---------------- inicio ---------------- */
+if ("serviceWorker" in navigator && location.protocol === "https:") { navigator.serviceWorker.register("sw.js").catch(() => {}); }
+pintar();
+cargar();
+}
+</script>
+</body>
+</html>
