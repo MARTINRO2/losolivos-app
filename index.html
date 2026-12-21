@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Los Olivos · Ventas</title>
-<meta name="claude:search" content="App de celular para seguir una botillería: ventas del día, medios de pago, vendedores, efectivo de caja, actividad de cada vendedor con filtros y alertas de stock. Pantalla tipo app con pestañas abajo, en colores oliva y beige. Incluye un modo demostración con datos de ejemplo.">
+<meta name="claude:search" content="App de celular para seguir una botillería: ventas del día, finanzas por fecha (ventas, medios de pago, boletas, caja, billetes y monedas, revisiones), medios de pago, vendedores, efectivo de caja, actividad de cada vendedor con filtros y alertas de stock. Pantalla tipo app con pestañas abajo, en colores oliva y beige. Incluye un modo demostración con datos de ejemplo.">
 <meta name="theme-color" content="#5C6B2E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -89,7 +89,28 @@ main{padding:14px 14px calc(96px + env(safe-area-inset-bottom));max-width:720px;
 </style>
 
 <style>
-nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.fbar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.fbar .nv{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:20px;font-weight:600;flex:none}
+.fbar input{flex:1;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px;text-align:center}
+.rv{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.rv:first-of-type{border-top:0}.rv .m{flex:1}.rv .m small{display:block;color:var(--sub);font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:7px;background:var(--ol)}
+.dot.amarillo{background:var(--am2)}.dot.rojo{background:var(--rd2)}
+.tb{width:100%;border-collapse:collapse;font-size:15px}
+.tb td{padding:7px 0;border-top:1px solid var(--line)}.tb tr:first-child td{border-top:0}
+.tb td.n{text-align:right;font-variant-numeric:tabular-nums}.tb tr.tot td{font-weight:700;border-top:2px solid var(--line)}
+.vta{padding:10px 0;border-top:1px solid var(--line);font-size:15px}.vta:first-of-type{border-top:0}
+.vta .a{display:flex;justify-content:space-between;gap:8px}.vta .a b{font-weight:600}
+.vta small{display:block;color:var(--sub);font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.vta.anul{opacity:.6}.vta.anul .a b:last-child{text-decoration:line-through}
+.ddia{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.ddia:first-of-type{border-top:0}.ddia .m{flex:1}.ddia .m small{display:block;color:var(--sub);font-size:13px}
+.ddia .v{font-weight:600;white-space:nowrap}
+.mas{display:block;width:100%;padding:10px 0 2px;color:var(--ol2);font-weight:600;font-size:15px;text-align:center}
+</style>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--sub);min-height:50px;justify-content:center;border-radius:12px;position:relative}
 nav button svg{width:24px;height:24px}
 nav button.on{color:var(--ol2)}
@@ -98,6 +119,7 @@ nav .bd{position:absolute;top:3px;left:calc(50% + 6px);background:var(--cl);colo
 <nav id="tabs">
   <button data-v="hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Hoy</button>
   <button data-v="actividad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Actividad</button>
+  <button data-v="finanzas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.6"/><path d="M6 9.5v6M18 9.5v6"/></svg>Finanzas</button>
   <button data-v="caja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M7 10V5h10v5M8 15h8"/></svg>Caja</button>
   <button data-v="stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 21 7.5v9L12 21 3 16.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>Stock</button>
 </nav>
@@ -146,10 +168,13 @@ const REVISAR = ["Quitó", "Vació", "Abrió el cobro y lo canceló", "Anuló", 
 const st = {
   cfg: leer("lo_cfg"), ses: leer("lo_ses"), demo: !!leer("lo_demo"),
   datos: null, actualizado: null, act: [], error: "",
-  vista: ["hoy", "actividad", "caja", "stock", "ajustes"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "hoy",
+  vista: ["hoy", "actividad", "finanzas", "caja", "stock", "ajustes"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "hoy",
   f: Object.assign({ rango: "hoy", revisar: false, persona: "", texto: "", nav: false }, leer("lo_filtros") || {}),
   borrador: leer("lo_borrador") || {},   // lo escrito en el inicio de sesión (nunca la contraseña)
+  fin: Object.assign({ modo: "dia", dia: "", rango: "7", local: "", filtro: "todas", q: "" }, leer("lo_fin") || {}),
+  finDatos: null, finLista: [], finLocales: [], finError: "", finCargado: "", ver: {},
 };
+if (!st.fin.dia || st.fin.dia > iso(new Date())) st.fin.dia = iso(new Date());
 
 /* ---------------- conexión con la nube (Supabase) ---------------- */
 async function auth(tipo, cuerpo) {
@@ -181,18 +206,195 @@ function rango() {
   return [hoyIso(), hoyIso()];
 }
 async function cargar() {
-  if (st.demo) { st.datos = demoDatos(); st.actualizado = new Date(Date.now() - 60000).toISOString(); st.act = demoAct(); st.error = ""; return pintar(); }
+  if (st.demo) { st.datos = demoDatos(); st.actualizado = new Date(Date.now() - 60000).toISOString(); st.act = demoAct(); st.error = ""; if (st.vista === "finanzas") await cargarFin(); return pintar(); }
   if (!st.cfg || !st.ses) { if (!$("#f-entrar")) pintar(); return; }
   $("#estado").textContent = "Actualizando…";
   try {
     const e = await api("/rest/v1/estado?id=eq.local&select=datos,actualizado");
     st.datos = e[0]?.datos || null; st.actualizado = e[0]?.actualizado || null;
-    await cargarAct(); st.error = "";
+    await cargarAct(); if (st.vista === "finanzas") await cargarFin(); st.error = "";
   } catch (err) {
     if (err.message === "login") { st.ses = null; } else st.error = esRed(err) ? "Sin internet o la nube no responde" : err.message;
   }
   pintar();
 }
+/* ---------------- finanzas (2.6) ---------------- */
+function finRango() {
+  const r = st.fin.rango;
+  if (r === "mes") { const d = new Date(); return [iso(new Date(d.getFullYear(), d.getMonth(), 1)), hoyIso()]; }
+  if (r === "mesant") { const d = new Date(); return [iso(new Date(d.getFullYear(), d.getMonth() - 1, 1)), iso(new Date(d.getFullYear(), d.getMonth(), 0))]; }
+  const n = Number(r) || 7; return [masDias(-(n - 1)), hoyIso()];
+}
+async function cargarFin() {
+  st.finError = "";
+  if (st.demo) { const d = demoFin(); st.finLocales = ["botilleria"]; st.finDatos = st.fin.modo === "dia" ? d.dia(st.fin.dia) : null; st.finLista = st.fin.modo === "rango" ? d.lista(...finRango()) : []; return; }
+  try {
+    if (st.fin.modo === "dia") {
+      const filas = await api(`/rest/v1/finanzas_dia?dia=eq.${st.fin.dia}&select=local_id,datos,actualizado`);
+      st.finLocales = filas.map(f => f.local_id);
+      const f = filas.find(x => x.local_id === st.fin.local) || filas[0];
+      st.finDatos = f ? Object.assign({}, f.datos, { _local: f.local_id, _act: f.actualizado }) : null;
+    } else {
+      const [d1, d2] = finRango();
+      const filas = await api(`/rest/v1/finanzas_dia?dia=gte.${d1}&dia=lte.${d2}&select=local_id,dia,resumen&order=dia.desc`);
+      st.finLocales = [...new Set(filas.map(f => f.local_id))];
+      st.finLista = filas.filter(f => !st.fin.local || f.local_id === st.fin.local).map(f => Object.assign({}, f.resumen, { _local: f.local_id }));
+    }
+    st.finCargado = st.fin.modo + st.fin.dia + st.fin.rango + st.fin.local;
+  } catch (err) {
+    if (err.message === "login") throw err;
+    st.finError = /404|PGRST|finanzas_dia/.test(err.message) ? "Falta crear la tabla de Finanzas en Supabase: corre de nuevo supabase.sql (versión 2.6) en el SQL Editor." : (esRed(err) ? "Sin internet o la nube no responde" : err.message);
+  }
+}
+async function cambiarFin(cambios) {
+  Object.assign(st.fin, cambios); guardar("lo_fin", st.fin); st.ver = {};
+  $("#app").innerHTML = `<p class="vacio" style="padding:30px 0;text-align:center">Cargando…</p>`;
+  try { await cargarFin(); } catch (err) { if (err.message === "login") { st.ses = null; } }
+  pintar();
+}
+const nombreDia = s => { const d = new Date(s + "T12:00:00"); return s === hoyIso() ? "Hoy" : s === masDias(-1) ? "Ayer" : `${DIAS[d.getDay()]} ${fechaCorta(s)}`; };
+const pillCaja = c => !c ? "" : c.diferencia == null ? (c.cerrado ? `<span class="pill am">Sin contar</span>` : `<span class="pill am">Sin cerrar</span>`) : c.diferencia === 0 ? `<span class="pill">Cuadra</span>` : `<span class="pill rd">${c.diferencia > 0 ? "Sobran " + clp(c.diferencia) : "Faltan " + clp(-c.diferencia)}</span>`;
+function finControles() {
+  const f = st.fin, modos = [["dia", "Día"], ["7", "7 días"], ["30", "30 días"], ["mes", "Este mes"], ["mesant", "Mes anterior"]];
+  const on = k => (k === "dia" ? f.modo === "dia" : f.modo === "rango" && f.rango === k) ? "on" : "";
+  let h = `<div class="scroll">${modos.map(([k, t]) => `<button class="f ${on(k)}" data-fm="${k}">${t}</button>`).join("")}</div>`;
+  if (st.finLocales.length > 1 || f.local) h += `<div class="scroll">${(f.modo === "rango" ? [["", "Todos"]] : []).concat(st.finLocales.map(l => [l, l])).map(([k, t]) => `<button class="f ${f.local === k || (!f.local && f.modo === "dia" && st.finDatos?._local === k) ? "on" : ""}" data-floc="${esc(k)}">${esc(t.charAt(0).toUpperCase() + t.slice(1))}</button>`).join("")}</div>`;
+  if (f.modo === "dia") h += `<div class="fbar"><button class="nv" data-fmov="-1" aria-label="Día anterior">‹</button><input type="date" id="fdia" value="${f.dia}" max="${hoyIso()}"><button class="nv" data-fmov="1" aria-label="Día siguiente" ${f.dia >= hoyIso() ? "disabled style=\"opacity:.35\"" : ""}>›</button></div>`;
+  return h;
+}
+function vFinanzas() {
+  let h = finControles();
+  if (st.finError) return h + `<div class="aviso rd">${esc(st.finError)}</div>`;
+  return h + (st.fin.modo === "dia" ? vFinDia(st.finDatos) : vFinRango(st.finLista));
+}
+function vFinDia(d) {
+  if (!d) return `<div class="card"><h2>${nombreDia(st.fin.dia)}</h2><p class="vacio">No hay datos de este día. Si hubo ventas, en el computador de ventas presiona Ajustes › App del celular › «Subir historial de Finanzas».</p></div>`;
+  const m = d.metricas || {}, c = d.caja || {}, rev = d.revisiones || [], ventas = d.ventas || [];
+  const rojos = rev.filter(r => r.nivel === "rojo").length, amar = rev.filter(r => r.nivel === "amarillo").length;
+  let h = `<section class="hero" style="margin-top:0;border-radius:22px;margin:0 0 12px"><div class="lb" style="padding-top:14px">${nombreDia(st.fin.dia)} · vendido</div><div class="big">${clp(m.bruto)}</div>
+    <div class="row"><span class="chip">${m.ventas} venta${m.ventas === 1 ? "" : "s"}</span><span class="chip">Ticket ${clp(m.ticket)}</span><span class="chip">${(d.boletas || {}).cantidad || 0} boletas</span>${m.anuladas ? `<span class="chip">${m.anuladas} anulada${m.anuladas === 1 ? "" : "s"}</span>` : ""}</div></section>`;
+  // revisiones
+  h += `<div class="card"><h2>Revisión del día <span>${rojos ? `<span class="pill rd">${rojos} urgente${rojos === 1 ? "" : "s"}</span> ` : ""}${amar ? `<span class="pill am">${amar} para mirar</span>` : ""}${!rojos && !amar ? `<span class="pill">Todo en orden</span>` : ""}</span></h2>
+    ${rev.map(r => `<div class="rv"><span class="dot ${r.nivel}"></span><div class="m">${esc(r.titulo)}${r.detalle ? `<small>${esc(r.detalle)}</small>` : ""}</div></div>`).join("") || `<p class="vacio">Sin movimientos.</p>`}</div>`;
+  // desglose del dinero
+  const medios = d.medios || [], tot = medios.reduce((a, x) => a + x.total, 0);
+  h += `<div class="card"><h2>Desglose del dinero</h2>${medios.length ? medios.map(x => `<div class="bar"><div class="t"><span>${esc(x.medio)}</span><span><b>${clp(x.total)}</b> <i>${x.n} pago${x.n === 1 ? "" : "s"}</i></span></div><div class="r"><div style="width:${tot ? Math.max(2, Math.round(x.total / tot * 100)) : 0}%"></div></div>${x.sin_transaccion ? `<small style="color:var(--am2);font-size:13px">${x.sin_transaccion} sin N° de transacción</small>` : ""}</div>`).join("") : `<p class="vacio">Sin ventas.</p>`}
+    <div style="margin-top:10px"><div class="kv"><span>Total vendido (con IVA)</span><span>${clp(m.bruto)}</span></div>
+    <div class="kv"><span>IVA (19%)</span><span>${clp(m.iva)}</span></div>
+    <div class="kv"><span>Venta neta (sin IVA)</span><span>${clp(m.neto)}</span></div>
+    <div class="kv"><span>− Costo de lo vendido</span><span>${clp(m.costo)}</span></div>
+    <div class="kv tot"><span>Margen</span><span>${clp(m.margen)}</span></div>
+    <div class="kv"><span>Descuentos otorgados</span><span>${clp(m.descuentos)}</span></div>
+    <div class="kv"><span>Mermas (a costo)</span><span>${clp(m.mermas)}</span></div>
+    ${m.anuladas ? `<div class="kv"><span>Ventas anuladas</span><span>${clp(m.anulado_total)}</span></div>` : ""}</div></div>`;
+  // caja
+  h += `<div class="card"><h2>Efectivo de caja ${pillCaja(c)}</h2>
+    <div class="kv"><span>Quedó del día anterior</span><span>${clp(c.fondo)}</span></div>
+    <div class="kv"><span>+ Efectivo recibido</span><span>${clp(c.recibido)}</span></div>
+    <div class="kv"><span>− Vueltos</span><span>${clp(c.vueltos)}</span></div>
+    <div class="kv"><span>+ Ingresos de dinero</span><span>${clp(c.ingresos)}</span></div>
+    <div class="kv"><span>− Retiros de dinero</span><span>${clp(c.retiros)}</span></div>
+    <div class="kv tot"><span>Debía haber en caja</span><span>${clp(c.esperado)}</span></div>
+    <div class="kv"><span>Contado al cerrar</span><span>${c.contado == null ? "—" : clp(c.contado)}</span></div>
+    ${c.cerrado_en ? `<p class="nota" style="margin-top:6px">Cerrado el ${fechaCorta(c.cerrado_en.slice(0, 10))} a las ${esc(c.cerrado_en.slice(11, 16))}${c.nota ? " · " + esc(c.nota) : ""}</p>` : ""}</div>`;
+  // billetes y monedas
+  const ds = d.desglose;
+  h += `<div class="card"><h2>Billetes y monedas <span>${ds ? clp(ds.total) : ""}</span></h2>${ds ? `<table class="tb">${ds.detalle.filter(x => x.cantidad).map(x => `<tr><td>${x.tipo} ${clp(x.valor)}</td><td class="n">${x.cantidad} ×</td><td class="n">${clp(x.subtotal)}</td></tr>`).join("")}<tr class="tot"><td>Total</td><td></td><td class="n">${clp(ds.total)}</td></tr></table>${ds.usuario ? `<p class="nota">Contó ${esc(ds.usuario)}${ds.guardado ? " a las " + esc(String(ds.guardado).slice(11, 16)) : ""}</p>` : ""}` : `<p class="vacio">No se contaron billetes y monedas este día.</p>`}</div>`;
+  // retiros e ingresos
+  const mov = c.movimientos || [];
+  h += `<div class="card"><h2>Retiros e ingresos <span>${mov.length}</span></h2>${mov.map(x => `<div class="li"><div class="h">${esc(x.hora)}</div><div class="m">${esc(x.tipo)} · ${esc(x.motivo)}<small>${esc(x.usuario)}${x.anulado ? " · ANULADO" + (x.anulado_por ? " por " + esc(x.anulado_por) : "") : ""}</small></div><div class="v" style="${x.anulado ? "text-decoration:line-through;color:var(--sub)" : ""}">${x.tipo === "Retiro" ? "−" : "+"}${clp(x.monto)}</div></div>`).join("") || `<p class="vacio">Sin retiros ni ingresos.</p>`}</div>`;
+  // ventas
+  const F = st.fin, q = F.q.trim().toLowerCase(), MP = "Mercado Pago";
+  const filtros = [["todas", "Todas"], ["Efectivo", "Efectivo"], [MP, "Mercado Pago"], ["Transferencia", "Transferencia"], ["anuladas", "Anuladas"], ["revisar", "Para revisar"]];
+  const malas = v => !v.boleta || v.anulada || (v.pagos || []).some(p => p.medio === MP && !p.transaccion);
+  const lista = ventas.filter(v => (F.filtro === "todas" || (F.filtro === "anuladas" ? v.anulada : F.filtro === "revisar" ? malas(v) : (v.pagos || []).some(p => p.medio === F.filtro) || v.medio === F.filtro))
+    && (!q || [v.id, v.vendedor, v.medio, v.boleta, ...(v.pagos || []).map(p => p.transaccion)].join(" ").toLowerCase().includes(q))).slice().reverse();
+  const nv = st.ver.ventas ? lista.length : 25;
+  h += `<div class="card"><h2>Ventas <span>${lista.length} · ${clp(lista.filter(v => !v.anulada).reduce((a, v) => a + v.total, 0))}</span></h2>
+    <div class="scroll">${filtros.map(([k, t]) => `<button class="f ${F.filtro === k ? "on" : ""}" data-ffil="${esc(k)}">${t}</button>`).join("")}</div>
+    <input class="busca" id="busca-v" type="search" placeholder="Buscar N°, boleta, transacción, vendedor…" value="${esc(F.q)}" autocomplete="off">
+    ${lista.slice(0, nv).map(v => `<div class="vta ${v.anulada ? "anul" : ""}"><div class="a"><b>${esc(v.hora)} · N° ${esc(v.id)}</b><b>${clp(v.total)}</b></div>
+      <small>${esc(v.vendedor)} · ${v.boleta ? "boleta " + esc(v.boleta) : `<span style="color:var(--rd2)">sin boleta</span>`}${v.descuento ? " · desc. " + clp(v.descuento) : ""}${v.vuelto ? " · vuelto " + clp(v.vuelto) : ""}</small>
+      <small>${(v.pagos || []).map(p => `${esc(p.medio)} ${clp(p.monto)}${p.medio === MP ? (p.transaccion ? " · tx " + esc(p.transaccion) : ` <span style="color:var(--am2)">sin transacción</span>`) : ""}`).join(" + ")}</small>
+      ${v.anulada ? `<small style="color:var(--rd2)">ANULADA${v.motivo_anulacion ? " · " + esc(v.motivo_anulacion) : ""}</small>` : ""}</div>`).join("") || `<p class="vacio">No hay ventas con este filtro.</p>`}
+    ${lista.length > nv ? `<button class="mas" data-vermas="ventas">Ver las ${lista.length} ventas</button>` : ""}</div>`;
+  // vendedores y turnos
+  const vend = d.vendedores || [], tv = vend.reduce((a, x) => a + x.total, 0);
+  h += `<div class="card"><h2>Por vendedor</h2>${barras(vend, "vendedor", tv)}</div>`;
+  const tur = d.turnos || [];
+  h += `<div class="card"><h2>Turnos <span>${tur.length}</span></h2>${tur.map(t => `<div class="li"><div class="h">${esc(t.desde)}</div><div class="m">${esc(t.vendedor)}<small>hasta ${esc(t.hasta)} · ${t.n} venta${t.n === 1 ? "" : "s"}${t.contado != null ? " · contó " + clp(t.contado) : ""}</small></div><div class="v">${clp(t.total)}${t.diferencia ? `<br><span class="pill rd">${t.diferencia > 0 ? "+" : "−"}${clp(Math.abs(t.diferencia))}</span>` : ""}</div></div>`).join("") || `<p class="vacio">Sin turnos.</p>`}</div>`;
+  // productos
+  const prod = d.productos || [], np = st.ver.productos ? prod.length : 15;
+  h += `<div class="card"><h2>Productos vendidos <span>${prod.length}</span></h2><table class="tb">${prod.slice(0, np).map(p => `<tr><td>${esc(p.nombre)}</td><td class="n">${p.u} u</td><td class="n">${clp(p.total)}</td></tr>`).join("")}</table>${prod.length ? "" : `<p class="vacio">Sin productos.</p>`}${prod.length > np ? `<button class="mas" data-vermas="productos">Ver los ${prod.length} productos</button>` : ""}</div>`;
+  // mermas y cajón
+  const mer = d.mermas || [];
+  if (mer.length) h += `<div class="card"><h2>Mermas <span>${clp(mer.reduce((a, x) => a + x.costo, 0))}</span></h2>${mer.map(x => `<div class="li"><div class="h">${esc(x.hora)}</div><div class="m">${esc(x.nombre)}<small>${esc(x.cantidad)} u · ${esc(x.motivo)}</small></div><div class="v">${clp(x.costo)}</div></div>`).join("")}</div>`;
+  const caj = c.cajon || [], man = caj.filter(x => x.manual).length;
+  h += `<div class="card"><h2>Aperturas del cajón <span>${man ? `<span class="pill am">${man} a mano</span>` : caj.length}</span></h2>${caj.slice().reverse().map(x => `<div class="li"><div class="h">${esc(x.hora)}</div><div class="m">${esc(x.usuario)}<small>${esc(x.motivo)}</small></div>${x.manual ? `<span class="pill am">A mano</span>` : ""}</div>`).join("") || `<p class="vacio">El cajón no se abrió.</p>`}</div>`;
+  // inventario (foto actual)
+  const inv = st.datos?.inventario;
+  if (st.fin.dia === hoyIso() && inv) h += `<div class="card"><h2>Inventario hoy <span>${inv.productos} productos</span></h2><div class="kv"><span>Unidades en stock</span><span>${(inv.unidades || 0).toLocaleString("es-CL")}</span></div><div class="kv"><span>Valor a costo</span><span>${clp(inv.costo)}</span></div><div class="kv"><span>Valor a precio de venta</span><span>${clp(inv.venta)}</span></div></div>`;
+  h += vFinMP(d.mercado_pago);
+  return h;
+}
+const EST_MP = { ok: ["", "Cuadra"], probable: ["am", "Por monto y hora"], espera: ["am", "Esperando a MP"], sin_cobro: ["rd", "Sin cobro en MP"], monto: ["rd", "Monto distinto"], estado: ["rd", "Revisar estado"], anulada_cobrada: ["rd", "Falta devolver"] };
+function vFinMP(mp) {
+  if (!mp) return `<div class="card"><h2>Mercado Pago <span class="pill am">Sin conectar</span></h2><p class="vacio" style="margin:0">Para cuadrar con Mercado Pago, en el computador de ventas: Ajustes › Mercado Pago › pega el Access Token y activa.</p></div>`;
+  const t = mp.totales || {}, cruce = mp.cruce || [], sv = mp.sin_venta || [], prob = (mp.problemas || []).length + sv.length;
+  let h = `<div class="card"><h2>Mercado Pago ${prob ? `<span class="pill rd">${prob} sin cuadrar</span>` : t.cobros ? `<span class="pill">Cuadra</span>` : ""}</h2>
+    <div class="kv"><span>Ventas MP en el sistema</span><span>${clp(t.ventas_mp)}</span></div>
+    <div class="kv"><span>Cobrado en Mercado Pago</span><span>${clp(t.cobrado)} <small style="color:var(--sub)">${t.cobros} cobro${t.cobros === 1 ? "" : "s"}</small></span></div>
+    ${t.devuelto ? `<div class="kv"><span>− Devuelto</span><span>${clp(t.devuelto)}</span></div>` : ""}
+    <div class="kv"><span>Diferencia</span><span style="font-weight:600;color:${t.diferencia ? "var(--rd2)" : "var(--ok)"}">${t.diferencia ? (t.diferencia > 0 ? "+" : "−") + clp(Math.abs(t.diferencia)) : "Cuadra"}</span></div>
+    <div class="kv"><span>− Comisiones MP</span><span>${clp(t.comision)}</span></div>
+    <div class="kv tot"><span>Neto que te queda</span><span>${clp(t.neto)}</span></div>
+    ${t.por_liberar ? `<div class="kv"><span>Aún por liberar</span><span>${clp(t.por_liberar)}</span></div>` : ""}
+    ${(mp.liberaciones || []).length ? `<p class="nota" style="margin-top:4px">Se libera: ${mp.liberaciones.map(x => `${fechaCorta(x.dia)} ${clp(x.monto)}`).join(" · ")}</p>` : ""}
+    ${(mp.otros_locales || []).map(o => `<p class="nota" style="margin-top:4px">Además ${o.cobros} cobro${o.cobros === 1 ? "" : "s"} por ${clp(o.cobrado)} en la máquina de ${esc(o.local)} (no se cuentan aquí).</p>`).join("")}
+    ${mp.sucursales_asignadas ? "" : `<p class="nota" style="margin-top:4px">Ojo: aún no se asignan las sucursales de Mercado Pago a cada local (Ajustes › Mercado Pago en el computador). Por ahora se cuentan los cobros de todas las máquinas.</p>`}
+    ${mp.actualizado ? `<p class="nota" style="margin-top:4px">Mercado Pago consultado a las ${esc(mp.actualizado.slice(11, 16))}</p>` : ""}</div>`;
+  h += `<div class="card"><h2>Transferencias a tu otra cuenta <span>${clp(mp.retirado)}</span></h2>${(mp.retiros || []).map(r => `<div class="li"><div class="h">${esc(r.hora)}</div><div class="m">Retiro de Mercado Pago<small>op. ${esc(r.id)}</small></div><div class="v">${clp(r.monto)}</div></div>`).join("") || `<p class="vacio">${mp.retiros_disponibles ? "No hubo transferencias este día." : "Aún no llega el primer reporte de retiros de Mercado Pago (puede tardar hasta una hora)."}</p>`}<p class="nota" style="margin-top:4px">Los retiros son de toda la cuenta de Mercado Pago (incluye la plata de todas las sucursales).</p></div>`;
+  if (sv.length) h += `<div class="card"><h2>Cobros en MP sin venta <span class="pill rd">${sv.length}</span></h2>${sv.map(p => `<div class="li"><div class="h">${esc(p.hora)}</div><div class="m">Op. ${esc(p.pago_id)}<small>${esc(p.estado)}${p.sucursal ? " · " + esc(p.sucursal) : ""}${p.descripcion ? " · " + esc(p.descripcion) : ""}</small></div><div class="v">${clp(p.monto)}</div></div>`).join("")}</div>`;
+  const orden = { sin_cobro: 0, monto: 0, estado: 0, anulada_cobrada: 0, probable: 1, espera: 2, ok: 3 };
+  const lista = cruce.slice().sort((a, b) => (orden[a.estado] ?? 3) - (orden[b.estado] ?? 3) || String(b.hora).localeCompare(String(a.hora)));
+  const n = st.ver.mp ? lista.length : 20;
+  h += `<div class="card"><h2>Venta por venta <span>${cruce.length}</span></h2>${lista.slice(0, n).map(c => { const [cl, tx] = EST_MP[c.estado] || ["am", c.estado]; return `<div class="vta"><div class="a"><b>${esc(c.hora)} · N° ${esc(c.venta)}</b><span class="pill ${cl}">${tx}</span></div><small>Venta ${clp(c.monto_venta)}${c.monto_mp != null ? " · MP " + clp(c.monto_mp) : ""}${c.comision ? " · comisión " + clp(c.comision) : ""}${c.pago_id ? " · op. " + esc(c.pago_id) : ""}</small>${c.nota ? `<small>${esc(c.nota)}</small>` : ""}</div>`; }).join("") || `<p class="vacio">Sin ventas con Mercado Pago.</p>`}${lista.length > n ? `<button class="mas" data-vermas="mp">Ver las ${lista.length}</button>` : ""}</div>`;
+  return h;
+}
+function vFinRango(lista) {
+  if (!lista.length) return `<div class="card"><p class="vacio">No hay datos en estas fechas. Si hubo ventas, en el computador de ventas presiona Ajustes › App del celular › «Subir historial de Finanzas».</p></div>`;
+  const sum = k => lista.reduce((a, x) => a + ((x.metricas || {})[k] || 0), 0);
+  const total = sum("bruto"), n = sum("ventas");
+  const medios = {}; for (const x of lista) for (const m of x.medios || []) { const o = medios[m.medio] ||= { medio: m.medio, n: 0, total: 0 }; o.n += m.n; o.total += m.total; }
+  const difs = lista.filter(x => x.caja && x.caja.diferencia), dif = difs.reduce((a, x) => a + x.caja.diferencia, 0);
+  const sinCerrar = lista.filter(x => x.caja && !x.caja.cerrado && x.dia < hoyIso() && (x.metricas || {}).ventas).length;
+  const ret = lista.reduce((a, x) => a + ((x.caja || {}).retiros || 0), 0);
+  const rojos = lista.reduce((a, x) => a + ((x.alertas || {}).rojo || 0), 0);
+  const mpDias = lista.filter(x => x.mp), sumMP = k => mpDias.reduce((a, x) => a + (x.mp[k] || 0), 0);
+  const porDia = {}; for (const x of lista) { const o = porDia[x.dia] ||= { dia: x.dia, total: 0, ventas: 0, caja: [], rojo: 0, amarillo: 0 }; o.total += (x.metricas || {}).bruto || 0; o.ventas += (x.metricas || {}).ventas || 0; o.caja.push(x.caja); o.rojo += (x.alertas || {}).rojo || 0; o.amarillo += (x.alertas || {}).amarillo || 0; }
+  const dias = Object.values(porDia).sort((a, b) => b.dia.localeCompare(a.dia)), max = Math.max(1, ...dias.map(x => x.total));
+  const [d1, d2] = finRango();
+  return `<section class="hero" style="border-radius:22px;margin:0 0 12px"><div class="lb" style="padding-top:14px">${fechaCorta(d1)} al ${fechaCorta(d2)} · vendido</div><div class="big">${clp(total)}</div>
+    <div class="row"><span class="chip">${n} ventas</span><span class="chip">Ticket ${clp(n ? total / n : 0)}</span><span class="chip">${dias.length} días con ventas</span><span class="chip">Promedio ${clp(dias.length ? total / dias.length : 0)}/día</span></div></section>
+  <div class="grid2" style="margin-bottom:12px">
+    <div class="mini"><div class="l">Venta neta (sin IVA)</div><div class="n">${clp(sum("neto"))}</div></div>
+    <div class="mini"><div class="l">Margen</div><div class="n">${clp(sum("margen"))}</div></div>
+    <div class="mini"><div class="l">IVA</div><div class="n">${clp(sum("iva"))}</div></div>
+    <div class="mini"><div class="l">Descuentos</div><div class="n">${clp(sum("descuentos"))}</div></div>
+    <div class="mini"><div class="l">Mermas (costo)</div><div class="n">${clp(sum("mermas"))}</div></div>
+    <div class="mini"><div class="l">Retiros de caja</div><div class="n">${clp(ret)}</div></div>
+    <div class="mini"><div class="l">Diferencias de caja</div><div class="n" style="color:${dif ? "var(--rd2)" : "inherit"}">${dif ? (dif > 0 ? "+" : "−") + clp(Math.abs(dif)) : "$0"}</div></div>
+    <div class="mini"><div class="l">Días sin cerrar · urgentes</div><div class="n" style="color:${sinCerrar || rojos ? "var(--rd2)" : "inherit"}">${sinCerrar} · ${rojos}</div></div>
+    ${mpDias.length ? `<div class="mini"><div class="l">Comisiones Mercado Pago</div><div class="n">${clp(sumMP("comision"))}</div></div>
+    <div class="mini"><div class="l">Neto Mercado Pago</div><div class="n">${clp(sumMP("neto"))}</div></div>
+    <div class="mini"><div class="l">Transferido a tu cuenta</div><div class="n">${clp(sumMP("retirado"))}</div></div>
+    <div class="mini"><div class="l">MP sin cuadrar</div><div class="n" style="color:${sumMP("problemas") ? "var(--rd2)" : "inherit"}">${sumMP("problemas")}</div></div>` : ""}
+  </div>
+  <div class="card"><h2>Desglose por medio de pago</h2>${barras(Object.values(medios).sort((a, b) => b.total - a.total), "medio", total)}</div>
+  <div class="card"><h2>Ventas por día <span>máx. ${clp(max)}</span></h2><div class="cols">${dias.slice().reverse().slice(-31).map(x => { const dd = new Date(x.dia + "T12:00:00"); const nn = Math.min(31, dias.length); return `<div title="${fechaCorta(x.dia)} ${clp(x.total)}"><span style="height:${Math.round(x.total / max * 100)}%"></span>${nn <= 14 || dd.getDate() % 5 === 0 ? dd.getDate() : "&nbsp;"}</div>`; }).join("")}</div></div>
+  <div class="card"><h2>Día a día <span>toca un día para ver todo</span></h2>${dias.map(x => { const c = x.caja.length === 1 ? x.caja[0] : null; return `<button class="ddia" data-fabrir="${x.dia}"><div class="m">${nombreDia(x.dia)}<small>${x.ventas} ventas${x.rojo ? ` · <span style="color:var(--rd2)">${x.rojo} urgente${x.rojo === 1 ? "" : "s"}</span>` : ""}${x.amarillo ? ` · ${x.amarillo} para mirar` : ""}</small></div>${pillCaja(c)}<div class="v">${clp(x.total)}</div></button>`; }).join("")}</div>`;
+}
+
 async function cargarAct() {
   if (st.demo) { st.act = demoAct(); return; }
   const [d1, d2] = rango();
@@ -336,8 +538,9 @@ function pintar() {
   if (rev) tb.insertAdjacentHTML("beforeend", `<span class="bd">${rev > 99 ? "99+" : rev}</span>`);
   const d = st.datos;
   let html = "";
-  if (!d && st.vista !== "ajustes" && st.vista !== "actividad") html = `<div class="aviso">Todavía no llegan datos del local. Revisa en el computador de ventas: Administración › Ajustes › App del celular › «Probar y subir ahora».</div>`;
+  if (!d && st.vista !== "ajustes" && st.vista !== "actividad" && st.vista !== "finanzas") html = `<div class="aviso">Todavía no llegan datos del local. Revisa en el computador de ventas: Administración › Ajustes › App del celular › «Probar y subir ahora».</div>`;
   else if (st.vista === "actividad") html = vActividad();
+  else if (st.vista === "finanzas") html = vFinanzas();
   else if (st.vista === "caja") html = vCaja(d);
   else if (st.vista === "stock") html = vStock(d);
   else if (st.vista === "ajustes") html = vAjustes();
@@ -347,13 +550,23 @@ function pintar() {
 }
 
 /* ---------------- eventos ---------------- */
-function ir(v) { st.vista = v; if (location.hash.slice(1) !== v) history.replaceState(null, "", "#" + v); pintar(); scrollTo(0, 0); }
+function ir(v) {
+  st.vista = v; if (location.hash.slice(1) !== v) history.replaceState(null, "", "#" + v);
+  if (v === "finanzas" && st.finCargado !== st.fin.modo + st.fin.dia + st.fin.rango + st.fin.local) { cambiarFin({}); scrollTo(0, 0); return; }
+  pintar(); scrollTo(0, 0);
+}
 document.addEventListener("click", async e => {
   const t = e.target.closest("button"); if (!t) return;
   if (t.dataset.v) return ir(t.dataset.v);
   if (t.dataset.ir) return ir(t.dataset.ir);
   if (t.id === "btn-ajustes") return ir("ajustes");
   if (t.id === "recargar") return cargar();
+  if (t.dataset.fm) return cambiarFin(t.dataset.fm === "dia" ? { modo: "dia" } : { modo: "rango", rango: t.dataset.fm });
+  if (t.dataset.floc != null) return cambiarFin({ local: t.dataset.floc });
+  if (t.dataset.fmov) { const d = new Date(st.fin.dia + "T12:00:00"); d.setDate(d.getDate() + Number(t.dataset.fmov)); const nuevo = iso(d); if (nuevo > hoyIso()) return; return cambiarFin({ dia: nuevo }); }
+  if (t.dataset.fabrir) { scrollTo(0, 0); return cambiarFin({ modo: "dia", dia: t.dataset.fabrir }); }
+  if (t.dataset.ffil) { st.fin.filtro = t.dataset.ffil; guardar("lo_fin", st.fin); return pintar(); }
+  if (t.dataset.vermas) { st.ver[t.dataset.vermas] = true; return pintar(); }
   if (t.dataset.rango) { st.f.rango = t.dataset.rango; guardar("lo_filtros", st.f); try { await cargarAct(); } catch (err) { st.error = err.message; } return pintar(); }
   if (t.dataset.tog) { st.f[t.dataset.tog] = !st.f[t.dataset.tog]; guardar("lo_filtros", st.f); return pintar(); }
   if (t.dataset.per != null) { st.f.persona = st.f.persona === t.dataset.per ? "" : t.dataset.per; guardar("lo_filtros", st.f); return pintar(); }
@@ -387,6 +600,14 @@ document.addEventListener("submit", async e => {
     $("#err").textContent = msg; $("#clave").focus();
   }
 });
+document.addEventListener("change", e => {
+  if (e.target.id === "fdia" && e.target.value && e.target.value <= hoyIso()) cambiarFin({ dia: e.target.value });
+});
+document.addEventListener("input", e => {
+  if (e.target.id !== "busca-v") return;
+  st.fin.q = e.target.value; guardar("lo_fin", st.fin);
+  const pos = e.target.selectionStart, y = scrollY; pintar(); const b = $("#busca-v"); b.focus({ preventScroll: true }); scrollTo(0, y); try { b.setSelectionRange(pos, pos); } catch (x) {}
+});
 document.addEventListener("input", e => {
   if (e.target.id !== "busca") return;
   st.f.texto = e.target.value; guardar("lo_filtros", st.f);
@@ -396,10 +617,12 @@ document.addEventListener("input", e => {
   if (["url", "apikey", "correo"].includes(e.target.id)) { st.borrador[e.target.id] = e.target.value.trim(); guardar("lo_borrador", st.borrador); }
   if (e.target.id && $("#err")) $("#err").textContent = "";
 });
-addEventListener("hashchange", () => { const v = location.hash.slice(1); if (v && v !== st.vista && ["hoy", "actividad", "caja", "stock", "ajustes"].includes(v)) { st.vista = v; pintar(); } });
+addEventListener("hashchange", () => { const v = location.hash.slice(1); if (v && v !== st.vista && ["hoy", "actividad", "finanzas", "caja", "stock", "ajustes"].includes(v)) { st.vista = v; pintar(); } });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) cargar(); });
 setInterval(() => { if (!document.hidden) cargar(); }, 60000);
-addEventListener("claude:export", e => e.detail?.setRows?.("#app", st.act.map(a => ({ Fecha: a.fecha, Persona: a.usuario, "Qué hizo": a.accion, Detalle: a.detalle, Resultado: a.resultado }))));
+addEventListener("claude:export", e => e.detail?.setRows?.("#app", st.vista === "finanzas" && st.fin.modo === "dia" && st.finDatos
+  ? (st.finDatos.ventas || []).map(v => ({ Fecha: v.fecha, "N° venta": v.id, Vendedor: v.vendedor, Medio: v.medio, Total: v.total, Descuento: v.descuento, Boleta: v.boleta, Transacción: (v.pagos || []).map(p => p.transaccion).filter(Boolean).join(" "), Anulada: v.anulada ? "Sí" : "" }))
+  : st.act.map(a => ({ Fecha: a.fecha, Persona: a.usuario, "Qué hizo": a.accion, Detalle: a.detalle, Resultado: a.resultado }))));
 
 /* ---------------- demostración ---------------- */
 function demoDatos() {
@@ -421,10 +644,68 @@ function demoDatos() {
                      [309, "16:20", "Juana Pérez", "Mercado Pago", 3500, "48210"], [308, "16:02", "Juana Pérez", "Efectivo", 8990, "48209"], [307, "14:51", "Pedro Soto", "Transferencia", 5000, "48208"]]
                      .map(([id, hora, vendedor, medio, total, boleta]) => ({ id, hora, vendedor, medio, total, boleta })),
     historial: h,
+    inventario: { productos: 214, unidades: 3870, costo: 4185300, venta: 6312900 },
     alertas: { vencidos: [{ nombre: "Yogurt Soprole frutilla 1L", stock: 3, vence: masDias(-2), dias: -2 }],
                por_vencer: [{ nombre: "Cerveza Kunstmann Torobayo 330", stock: 18, vence: masDias(4), dias: 4 }, { nombre: "Papas Lays clásicas 250 g", stock: 7, vence: masDias(11), dias: 11 }],
                stock_bajo: [{ nombre: "Hielo 2 kg", stock: 2, minimo: 10 }, { nombre: "Pisco Mistral 35° 1L", stock: 3, minimo: 6 }, { nombre: "Coca-Cola 1.5 L", stock: 5, minimo: 12 }] },
   };
+}
+function demoFin() {
+  const vend = ["Juana Pérez", "Pedro Soto"], MP = "Mercado Pago";
+  const sem = s => { let x = 0; for (const ch of s) x = (x * 31 + ch.charCodeAt(0)) % 100000; return () => (x = (x * 9301 + 49297) % 233280) / 233280; };
+  function dia(d) {
+    const r = sem(d), nV = d === hoyIso() ? 37 : 25 + Math.floor(r() * 30), ventas = [];
+    let bol = 48000 + Math.floor((new Date(d) - new Date("2026-01-01")) / 864e5) * 45;
+    for (let i = 0; i < nV; i++) {
+      const total = Math.round((1990 + r() * 22000) / 10) * 10, u = r(), medio = u < .58 ? MP : u < .95 ? "Efectivo" : "Transferencia";
+      const hh = 10 + Math.floor(i / nV * 12), mm = Math.floor(r() * 60);
+      const sinB = d !== hoyIso() && i === 7, sinTx = medio === MP && i === 12, anul = i === 20;
+      ventas.push({ id: 900 + i, hora: `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`, fecha: `${d} ${hh}:${mm}:00`, vendedor: vend[hh < 15 ? 1 : 0], medio, total, descuento: i % 9 === 0 ? 500 : 0, vuelto: medio === "Efectivo" ? (10000 - total % 10000) % 5000 : 0,
+        boleta: sinB ? "" : String(bol++), pagos: [{ medio, monto: total, transaccion: medio === MP && !sinTx ? String(91234500000 + Math.floor(r() * 99999)) : "" }], anulada: anul, motivo_anulacion: anul ? "Se cobró dos veces" : "" });
+    }
+    const vig = ventas.filter(v => !v.anulada), bruto = vig.reduce((a, v) => a + v.total, 0), neto = Math.round(bruto / 1.19), margen = Math.round(neto * .31);
+    const med = {}; for (const v of vig) { const o = med[v.medio] ||= { medio: v.medio, n: 0, total: 0, sin_transaccion: 0 }; o.n++; o.total += v.total; if (v.medio === MP && !v.pagos[0].transaccion) o.sin_transaccion++; }
+    const ef = (med.Efectivo || {}).total || 0, esperado = 30000 + ef + 5000 - 15000, cerrado = d !== hoyIso(), dif = cerrado ? (d === masDias(-2) ? -500 : 0) : null;
+    const contado = cerrado ? esperado + dif : null;
+    const reparte = t => { const den = [20000, 10000, 5000, 2000, 1000, 500, 100, 50, 10], out = []; for (const v of den) { const c = Math.floor(t / v); t -= c * v; out.push({ valor: v, tipo: v >= 1000 ? "Billete" : "Moneda", cantidad: c, subtotal: c * v }); } return out; };
+    const rev = [];
+    if (dif) rev.push({ nivel: "rojo", titulo: `Faltaron ${clp(-dif)} en caja`, detalle: `Debía haber ${clp(esperado)} y se contó ${clp(contado)}.` });
+    rev.push({ nivel: "rojo", titulo: "1 venta(s) anulada(s) por " + clp(ventas[20].total), detalle: ventas[20].medio === MP ? "Revisa que se haya devuelto en Mercado Pago: ventas N° 920." : "Ventas N° 920" });
+    if (ventas.some(v => !v.boleta)) rev.push({ nivel: "amarillo", titulo: "1 venta(s) sin N° de boleta", detalle: "Ventas N° 907" });
+    if ((med[MP] || {}).sin_transaccion) rev.push({ nivel: "amarillo", titulo: "1 pago(s) Mercado Pago sin N° de transacción", detalle: "Ventas N° 912" });
+    rev.push({ nivel: "amarillo", titulo: "1 retiro(s) de dinero por $15.000", detalle: "13:15 $15.000 Pago a proveedor (Pedro Soto)" });
+    if (!cerrado) rev.push({ nivel: "ok", titulo: "Descuentos otorgados $2.000", detalle: "" });
+    const prods = ["Pisco Mistral 35° 1L", "Cerveza Escudo six pack", "Coca-Cola 1.5 L", "Hielo 2 kg", "Vino Santa Rita 120", "Ron Havana Club 3 años", "Cerveza Cristal lata 470", "Papas Lays clásicas 250 g"].map((nombre, i) => ({ sku: "P" + i, nombre, u: 3 + Math.floor(r() * 25), total: Math.round(bruto * [.22, .18, .12, .1, .1, .09, .1, .09][i]) }));
+    return {
+      dia: d, metricas: { ventas: vig.length, bruto, neto, iva: bruto - neto, margen, costo: neto - margen, descuentos: 2000, mermas: d === hoyIso() ? 3990 : 0, vueltos: 12500, ticket: Math.round(bruto / vig.length), anuladas: 1, anulado_total: ventas[20].total },
+      medios: Object.values(med).sort((a, b) => b.total - a.total), ventas, boletas: { cantidad: vig.filter(v => v.boleta).length },
+      caja: { fondo: 30000, recibido: ef + 12500, vueltos: 12500, ventas: ef, ingresos: 5000, retiros: 15000, esperado, contado, diferencia: dif, cerrado, cerrado_en: cerrado ? `${d} 22:10:00` : "", nota: "",
+        movimientos: [{ hora: "12:40", tipo: "Ingreso", monto: 5000, motivo: "Sencillo / cambio", usuario: "Pedro Soto", anulado: false }, { hora: "13:15", tipo: "Retiro", monto: 15000, motivo: "Pago a proveedor", usuario: "Pedro Soto", anulado: false }],
+        cajon: [{ hora: "13:15", usuario: "Pedro Soto", motivo: "Apertura manual", manual: true }, { hora: "16:52", usuario: "Juana Pérez", motivo: "Venta N° 912", manual: false }] },
+      desglose: cerrado ? { total: contado, usuario: "Juana Pérez", guardado: `${d} 22:08:00`, detalle: reparte(contado) } : null,
+      turnos: [{ vendedor: "Pedro Soto", desde: "10:00", hasta: "15:02", n: Math.round(vig.length * .4), total: Math.round(bruto * .4), diferencia: null }, { vendedor: "Juana Pérez", desde: "15:02", hasta: cerrado ? "22:10" : "en turno", n: Math.round(vig.length * .6), total: Math.round(bruto * .6), diferencia: null }],
+      vendedores: [{ vendedor: "Juana Pérez", n: Math.round(vig.length * .6), total: Math.round(bruto * .6) }, { vendedor: "Pedro Soto", n: Math.round(vig.length * .4), total: Math.round(bruto * .4) }],
+      mercado_pago: (() => {
+        const cruce = vig.concat(ventas.filter(v => v.anulada)).filter(v => v.medio === MP).map(v => {
+          const tx = v.pagos[0].transaccion, e = v.anulada ? "anulada_cobrada" : !tx ? "probable" : v.id === 905 && d === masDias(-1) ? "monto" : "ok";
+          return { venta: v.id, hora: v.hora, monto_venta: v.total, pago_id: tx || "91234599871", monto_mp: e === "monto" ? v.total + 1000 : v.total, comision: Math.round(v.total * .0199), estado: e,
+            nota: e === "probable" ? "emparejado por monto y hora (la venta no tenía bien el N° de transacción)" : e === "anulada_cobrada" ? "la venta se anuló pero el cobro sigue vigente en MP: falta devolver" : e === "monto" ? `en MP ${clp(v.total + 1000)} y en la venta ${clp(v.total)}` : "" };
+        });
+        const cob = cruce.reduce((a, c) => a + c.monto_mp, 0), com = cruce.reduce((a, c) => a + c.comision, 0), vmp = cruce.filter(c => c.estado !== "anulada_cobrada").reduce((a, c) => a + c.monto_venta, 0);
+        const sv = d === hoyIso() ? [{ pago_id: "91234577120", hora: "18:02", monto: 6990, estado: "aprobado", descripcion: "" }] : [];
+        const ret = d === hoyIso() ? [] : [{ hora: "09:14", monto: Math.round((cob - com) * .9 / 1000) * 1000, id: "pay_88" + d.slice(8) }];
+        return { activa: true, actualizado: `${hoyIso()} ${new Date().toTimeString().slice(0, 5)}:00`, totales: { cobros: cruce.length + sv.length, cobrado: cob + sv.reduce((a, p) => a + p.monto, 0), comision: com, neto: cob - com, devuelto: 0, por_liberar: d === hoyIso() ? cob - com : 0, ventas_mp: vmp, diferencia: cob + sv.reduce((a, p) => a + p.monto, 0) - vmp },
+          cruce, problemas: cruce.filter(c => ["anulada_cobrada", "monto"].includes(c.estado)), sin_venta: sv, retiros: ret, retirado: ret.reduce((a, r) => a + r.monto, 0), liberaciones: d === hoyIso() ? [{ dia: masDias(1), monto: cob - com }] : [], retiros_disponibles: true, sucursales_asignadas: true, otros_locales: [{ local: "Minimarket", cobros: 14, cobrado: 96430 }] };
+      })(),
+      productos: prods.sort((a, b) => b.total - a.total), mermas: d === hoyIso() ? [{ hora: "11:20", nombre: "Cerveza Cristal lata 470", cantidad: 3, motivo: "Rota", costo: 3990 }] : [], revisiones: rev,
+    };
+  }
+  function lista(d1, d2) {
+    const out = []; for (let d = new Date(d2 + "T12:00:00"); iso(d) >= d1; d.setDate(d.getDate() - 1)) {
+      const x = dia(iso(d)), t = x.mercado_pago.totales; out.push({ dia: x.dia, mp: { comision: t.comision, neto: t.neto, retirado: x.mercado_pago.retirado, problemas: x.mercado_pago.problemas.length + x.mercado_pago.sin_venta.length }, metricas: x.metricas, medios: x.medios.map(({ medio, n, total }) => ({ medio, n, total })), caja: x.caja, alertas: { rojo: x.revisiones.filter(r => r.nivel === "rojo").length, amarillo: x.revisiones.filter(r => r.nivel === "amarillo").length } });
+    } return out;
+  }
+  return { dia, lista };
 }
 function demoAct() {
   const hoy = hoyIso(), ayer = masDias(-1);
