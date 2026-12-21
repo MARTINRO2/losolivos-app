@@ -278,7 +278,7 @@ function vFinDia(d) {
     ${rev.map(r => `<div class="rv"><span class="dot ${r.nivel}"></span><div class="m">${esc(r.titulo)}${r.detalle ? `<small>${esc(r.detalle)}</small>` : ""}</div></div>`).join("") || `<p class="vacio">Sin movimientos.</p>`}</div>`;
   // desglose del dinero
   const medios = d.medios || [], tot = medios.reduce((a, x) => a + x.total, 0);
-  h += `<div class="card"><h2>Desglose del dinero</h2>${medios.length ? medios.map(x => `<div class="bar"><div class="t"><span>${esc(x.medio)}</span><span><b>${clp(x.total)}</b> <i>${x.n} pago${x.n === 1 ? "" : "s"}</i></span></div><div class="r"><div style="width:${tot ? Math.max(2, Math.round(x.total / tot * 100)) : 0}%"></div></div>${x.sin_transaccion ? `<small style="color:var(--am2);font-size:13px">${x.sin_transaccion} sin N° de transacción</small>` : ""}</div>`).join("") : `<p class="vacio">Sin ventas.</p>`}
+  h += `<div class="card"><h2>Desglose del dinero</h2>${medios.length ? medios.map(x => `<div class="bar"><div class="t"><span>${esc(x.medio)}</span><span><b>${clp(x.total)}</b> <i>${x.n} pago${x.n === 1 ? "" : "s"}</i></span></div><div class="r"><div style="width:${tot ? Math.max(2, Math.round(x.total / tot * 100)) : 0}%"></div></div></div>`).join("") : `<p class="vacio">Sin ventas.</p>`}
     <div style="margin-top:10px"><div class="kv"><span>Total vendido (con IVA)</span><span>${clp(m.bruto)}</span></div>
     <div class="kv"><span>IVA (19%)</span><span>${clp(m.iva)}</span></div>
     <div class="kv"><span>Venta neta (sin IVA)</span><span>${clp(m.neto)}</span></div>
@@ -306,7 +306,8 @@ function vFinDia(d) {
   // ventas
   const F = st.fin, q = F.q.trim().toLowerCase(), MP = "Mercado Pago";
   const filtros = [["todas", "Todas"], ["Efectivo", "Efectivo"], [MP, "Mercado Pago"], ["Transferencia", "Transferencia"], ["anuladas", "Anuladas"], ["revisar", "Para revisar"]];
-  const malas = v => !v.boleta || v.anulada || (v.pagos || []).some(p => p.medio === MP && !p.transaccion);
+  const cru = {}; for (const c of (d.mercado_pago || {}).cruce || []) (cru[c.venta] ||= []).push(c);
+  const malas = v => !v.boleta || v.anulada || (cru[v.id] || []).some(c => !["ok", "espera"].includes(c.estado));
   const lista = ventas.filter(v => (F.filtro === "todas" || (F.filtro === "anuladas" ? v.anulada : F.filtro === "revisar" ? malas(v) : (v.pagos || []).some(p => p.medio === F.filtro) || v.medio === F.filtro))
     && (!q || [v.id, v.vendedor, v.medio, v.boleta, ...(v.pagos || []).map(p => p.transaccion)].join(" ").toLowerCase().includes(q))).slice().reverse();
   const nv = st.ver.ventas ? lista.length : 25;
@@ -315,7 +316,7 @@ function vFinDia(d) {
     <input class="busca" id="busca-v" type="search" placeholder="Buscar N°, boleta, transacción, vendedor…" value="${esc(F.q)}" autocomplete="off">
     ${lista.slice(0, nv).map(v => `<div class="vta ${v.anulada ? "anul" : ""}"><div class="a"><b>${esc(v.hora)} · N° ${esc(v.id)}</b><b>${clp(v.total)}</b></div>
       <small>${esc(v.vendedor)} · ${v.boleta ? "boleta " + esc(v.boleta) : `<span style="color:var(--rd2)">sin boleta</span>`}${v.descuento ? " · desc. " + clp(v.descuento) : ""}${v.vuelto ? " · vuelto " + clp(v.vuelto) : ""}</small>
-      <small>${(v.pagos || []).map(p => `${esc(p.medio)} ${clp(p.monto)}${p.medio === MP ? (p.transaccion ? " · tx " + esc(p.transaccion) : ` <span style="color:var(--am2)">sin transacción</span>`) : ""}`).join(" + ")}</small>
+      <small>${(v.pagos || []).map((p, i) => { const c = p.medio === MP ? ((cru[v.id] || []).find(x => x.monto_venta === p.monto) || (cru[v.id] || [])[0]) : null; return `${esc(p.medio)} ${clp(p.monto)}${c ? (c.estado === "ok" && c.pago_id ? ` · <span style="color:var(--ok)">✓ op. ${esc(c.pago_id)}</span>` : ` · <span style="color:${c.estado === "espera" ? "var(--am2)" : "var(--rd2)"}">${esc((EST_MP[c.estado] || ["", c.estado])[1])}${c.pago_id ? " op. " + esc(c.pago_id) : ""}</span>`) : (p.transaccion ? " · op. " + esc(p.transaccion) : "")}`; }).join(" + ")}</small>
       ${v.anulada ? `<small style="color:var(--rd2)">ANULADA${v.motivo_anulacion ? " · " + esc(v.motivo_anulacion) : ""}</small>` : ""}</div>`).join("") || `<p class="vacio">No hay ventas con este filtro.</p>`}
     ${lista.length > nv ? `<button class="mas" data-vermas="ventas">Ver las ${lista.length} ventas</button>` : ""}</div>`;
   // vendedores y turnos
@@ -672,7 +673,6 @@ function demoFin() {
     if (dif) rev.push({ nivel: "rojo", titulo: `Faltaron ${clp(-dif)} en caja`, detalle: `Debía haber ${clp(esperado)} y se contó ${clp(contado)}.` });
     rev.push({ nivel: "rojo", titulo: "1 venta(s) anulada(s) por " + clp(ventas[20].total), detalle: ventas[20].medio === MP ? "Revisa que se haya devuelto en Mercado Pago: ventas N° 920." : "Ventas N° 920" });
     if (ventas.some(v => !v.boleta)) rev.push({ nivel: "amarillo", titulo: "1 venta(s) sin N° de boleta", detalle: "Ventas N° 907" });
-    if ((med[MP] || {}).sin_transaccion) rev.push({ nivel: "amarillo", titulo: "1 pago(s) Mercado Pago sin N° de transacción", detalle: "Ventas N° 912" });
     rev.push({ nivel: "amarillo", titulo: "1 retiro(s) de dinero por $15.000", detalle: "13:15 $15.000 Pago a proveedor (Pedro Soto)" });
     if (!cerrado) rev.push({ nivel: "ok", titulo: "Descuentos otorgados $2.000", detalle: "" });
     const prods = ["Pisco Mistral 35° 1L", "Cerveza Escudo six pack", "Coca-Cola 1.5 L", "Hielo 2 kg", "Vino Santa Rita 120", "Ron Havana Club 3 años", "Cerveza Cristal lata 470", "Papas Lays clásicas 250 g"].map((nombre, i) => ({ sku: "P" + i, nombre, u: 3 + Math.floor(r() * 25), total: Math.round(bruto * [.22, .18, .12, .1, .1, .09, .1, .09][i]) }));
