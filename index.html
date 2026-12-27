@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Los Olivos · Ventas</title>
-<meta name="claude:search" content="App de celular para seguir una botillería: ventas del día, finanzas por fecha (ventas, medios de pago, boletas, caja, billetes y monedas, revisiones), medios de pago, vendedores, efectivo de caja, actividad de cada vendedor con filtros y alertas de stock. Pantalla tipo app con pestañas abajo, en colores oliva y beige. Incluye un modo demostración con datos de ejemplo.">
+<meta name="claude:search" content="App de celular para seguir los locales Los Olivos (minimarket y botillería): inventario editable, mensajes al computador, ventas del día, finanzas por fecha (ventas, medios de pago, boletas, caja, billetes y monedas, revisiones), medios de pago, vendedores, efectivo de caja, actividad de cada vendedor con filtros y alertas de stock. Pantalla tipo app con pestañas abajo, en colores oliva y beige. Incluye un modo demostración con datos de ejemplo.">
 <meta name="theme-color" content="#5C6B2E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -25,7 +25,9 @@ button{cursor:pointer;border:0;background:none;padding:0}
 </head>
 <body>
 <style>
-header{position:sticky;top:0;z-index:5;background:var(--ol);color:#FFFBF4;padding:calc(env(safe-area-inset-top) + 10px) 18px 12px;display:flex;align-items:center;gap:12px}
+header{position:sticky;top:0;z-index:5;background:var(--hd,var(--ol));color:#FFFBF4;padding:calc(env(safe-area-inset-top) + 10px) 18px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+#locales{flex-basis:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:rgba(0,0,0,.2);border-radius:13px;padding:4px}
+#locales button{min-height:38px;border-radius:10px;font-size:15px;font-weight:600;color:#FFFBF4}#locales button.on{background:#FFFBF4;color:#2E2117}
 header h1{font:600 21px/1.1 Georgia,"Times New Roman",serif;margin:0;flex:1}
 header small{display:block;font:500 12px/1.3 -apple-system,sans-serif;opacity:.85;margin-top:3px}
 .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,251,244,.14);color:#FFFBF4}
@@ -36,10 +38,11 @@ main{padding:14px 14px calc(96px + env(safe-area-inset-bottom));max-width:720px;
   <div style="flex:1"><h1 id="tit">Los Olivos</h1><small id="estado">Cargando…</small></div>
   <button class="ic" id="recargar" aria-label="Actualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
   <button class="ic" id="btn-ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <div id="locales" role="group" aria-label="Local"><button data-loc="">Los dos</button><button data-loc="minimarket">Minimarket</button><button data-loc="botilleria">Botillería</button></div>
 </header>
 
 <style>
-.hero{background:var(--ol);color:#FFFBF4;margin:-14px -14px 14px;padding:4px 20px 22px;border-radius:0 0 26px 26px}
+.hero{background:var(--hd,var(--ol));color:#FFFBF4;margin:-14px -14px 14px;padding:4px 20px 22px;border-radius:0 0 26px 26px}
 .hero .lb{font-size:14px;opacity:.85}
 .hero .big{font:700 46px/1.05 Georgia,serif;letter-spacing:-.5px;margin:2px 0 6px}
 .hero .row{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}
@@ -67,11 +70,35 @@ main{padding:14px 14px calc(96px + env(safe-area-inset-bottom));max-width:720px;
 .mini .n{font:700 24px/1.1 Georgia,serif}.mini .l{font-size:13px;color:var(--sub)}
 .pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--ol-s);color:var(--ol2)}
 .pill.am{background:var(--am);color:var(--am2)}.pill.rd{background:var(--rd);color:var(--rd2)}
+.pill.mini-l{background:var(--ol);color:#FFFBF4}.pill.boti-l{background:#7A3418;color:#FFFBF4}
+.prod{display:flex;width:100%;text-align:left;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.prod:first-of-type{border-top:0}.prod .m{flex:1}.prod .m small{display:block;color:var(--sub);font-size:13px}.prod .v{text-align:right;font-weight:600;white-space:nowrap}
+.prod .v small{display:block;font-weight:600;font-size:13px;color:var(--sub)}
+#hoja{position:fixed;inset:0;z-index:20;background:rgba(20,14,8,.5);display:none;align-items:flex-end;justify-content:center}#hoja.on{display:flex}
+#hoja>div{background:var(--bg);width:100%;max-width:720px;max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}
+#hoja h3{font:600 21px/1.2 Georgia,serif;margin:0 0 2px}#hoja .card{margin-top:12px}#hoja .btn{min-height:48px;margin-top:12px;font-size:16px}
+#hoja .in{height:46px}.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-items:end}
+.res{font-size:14px;font-weight:600;margin-top:10px;min-height:20px;color:var(--sub)}.res.ok{color:var(--ok)}.res.mal{color:var(--rd2)}
+textarea.in{font:inherit;height:110px;padding:12px 14px;resize:vertical}
+.sw{display:flex;width:100%;align-items:center;gap:12px;text-align:left;padding:11px 0;border-top:1px solid var(--line);font-size:16px;min-height:48px}
+.sw:first-of-type{border-top:0}.sw span{flex:1}.sw small{display:block;color:var(--sub);font-size:13px}
+.sw i{flex:none;width:50px;height:30px;border-radius:15px;background:light-dark(#CFC3B2,#5A4D40);position:relative;transition:background .15s}
+.sw i::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:2px;left:2px;transition:left .15s}
+.sw[aria-checked=true] i{background:var(--ol)}.sw[aria-checked=true] i::after{left:22px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--line);border-radius:14px;padding:4px;margin-bottom:12px}
+.seg button{min-height:42px;border-radius:11px;font-size:16px;font-weight:600}.seg button.on{background:var(--card)}
+.pen{padding:13px 0;border-top:1px solid var(--line)}.pen:first-of-type{border-top:0}.pen .t{font-size:16px}.pen small{display:block;color:var(--sub);font-size:14px;margin-top:3px;overflow-wrap:anywhere}
+.acc{display:flex;gap:8px;margin-top:10px}.acc button{flex:1;min-height:44px;border-radius:12px;font-size:15px;font-weight:600;background:var(--ol-s);color:var(--ol2)}.acc button.q{background:none;border:1px solid var(--line);color:var(--sub)}
+.des{color:var(--ol2);font-weight:600;font-size:14px;padding:8px 0;min-height:36px}
+#bar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:15;background:#2E2117;color:#FFFBF4;border-radius:14px;padding:8px 8px 8px 16px;display:none;align-items:center;gap:10px;font-size:15px;max-width:696px;margin:0 auto}
+#bar.on{display:flex}#bar span{flex:1}#bar button{color:#FFFBF4;font-weight:700;min-height:42px;padding:0 14px}
 .vacio{color:var(--sub);font-size:15px;padding:6px 0}
 .aviso{background:var(--am);color:var(--am2);border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:12px}
 .aviso.rd{background:var(--rd);color:var(--rd2)}
 </style>
 <main id="app"></main>
+<div id="bar" role="status"><span></span><button data-deshacer="1">Deshacer</button></div>
+<div id="hoja" role="dialog" aria-modal="true"><div></div></div>
 
 <style>
 .scroll{overflow-x:auto;display:flex;gap:8px;padding:2px 0 10px;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
@@ -117,11 +144,11 @@ nav button.on{color:var(--ol2)}
 nav .bd{position:absolute;top:3px;left:calc(50% + 6px);background:var(--cl);color:#fff;font-size:10px;line-height:16px;min-width:16px;padding:0 4px;border-radius:9px}
 </style>
 <nav id="tabs">
-  <button data-v="hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Hoy</button>
-  <button data-v="actividad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Actividad</button>
-  <button data-v="finanzas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.6"/><path d="M6 9.5v6M18 9.5v6"/></svg>Finanzas</button>
-  <button data-v="caja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M7 10V5h10v5M8 15h8"/></svg>Caja</button>
-  <button data-v="stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 21 7.5v9L12 21 3 16.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>Stock</button>
+  <button data-v="hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7M6 9.5V20h12V9.5"/></svg>Inicio</button>
+  <button data-v="inventario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 21 7.5v9L12 21 3 16.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>Inventario</button>
+  <button data-v="finanzas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.6"/><path d="M6 9.5v6M18 9.5v6"/></svg>Finanzas</button>
+  <button data-v="actividad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Actividad</button>
+  <button data-v="mensajes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Mensajes</button>
 </nav>
 
 <style>
@@ -165,14 +192,24 @@ function normalizarUrl(u) {
 const DIAS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
 const REVISAR = ["Quitó", "Vació", "Abrió el cobro y lo canceló", "Anuló", "Abrió el cajón", "Registró un retiro", "Registró una merma", "Dio de baja", "Modificó", "Cambió permisos", "Cambió una contraseña", "RESTAURÓ", "Intentó", "Contraseña incorrecta", "Credencial no reconocida", "No cobró"];
 
+const VISTAS = ["hoy", "inventario", "finanzas", "actividad", "mensajes", "caja", "ajustes"];
+const LOCALES = { minimarket: { n: "Minimarket", c: "#5C6B2E", p: "mini-l", fila: "minimarket" }, botilleria: { n: "Botillería", c: "#7A3418", p: "boti-l", fila: "local" } };
+const TRAMO_MINI = 1e12;         // la Actividad del minimarket usa números desde aquí
+const cuales = () => st.local ? [st.local] : Object.keys(LOCALES);
+const pillLocal = l => st.local ? "" : `<span class="pill ${LOCALES[l]?.p || ""}">${esc(LOCALES[l]?.n || l)}</span>`;
+
 const st = {
   cfg: leer("lo_cfg"), ses: leer("lo_ses"), demo: !!leer("lo_demo"),
+  pref: Object.assign({ tipos: {}, silenciados: [], avisos: {} }, leer("lo_pref") || {}), rev: leer("lo_rev") || {}, pend: [], revError: "", ocultos: false,
+  local: ["minimarket", "botilleria"].includes(leer("lo_local")) ? leer("lo_local") : "",   // "" = los dos
+  por: {},                       // {minimarket: {datos, actualizado}, botilleria: {…}}
   datos: null, actualizado: null, act: [], error: "",
-  vista: ["hoy", "actividad", "finanzas", "caja", "stock", "ajustes"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "hoy",
+  inv: {}, invError: "", iq: "", ifil: "todos", iver: 60, ord: [], ordError: "", msg: "",
+  vista: VISTAS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "hoy",
   f: Object.assign({ rango: "hoy", revisar: false, persona: "", texto: "", nav: false }, leer("lo_filtros") || {}),
   borrador: leer("lo_borrador") || {},   // lo escrito en el inicio de sesión (nunca la contraseña)
   fin: Object.assign({ modo: "dia", dia: "", rango: "7", local: "", filtro: "todas", q: "" }, leer("lo_fin") || {}),
-  finDatos: null, finLista: [], finLocales: [], finError: "", finCargado: "", ver: {},
+  finDatos: null, finLista: [], finDias: [], finError: "", finCargado: "", ver: {},
 };
 if (!st.fin.dia || st.fin.dia > iso(new Date())) st.fin.dia = iso(new Date());
 
@@ -190,13 +227,16 @@ async function token() {
   if (st.ses?.refresh) { await auth("refresh_token", { refresh_token: st.ses.refresh }); return st.ses.access; }
   throw new Error("login");
 }
-async function api(ruta) {
+async function api(ruta, metodo = "GET", cuerpo = null, prefiere = "return=representation") {
   let tok;
   try { tok = await token(); } catch (e) { throw new Error("login"); }
-  const r = await fetch(st.cfg.url + ruta, { headers: { apikey: st.cfg.key, Authorization: "Bearer " + tok } });
+  const cab = { apikey: st.cfg.key, Authorization: "Bearer " + tok };
+  if (cuerpo) Object.assign(cab, { "Content-Type": "application/json", Prefer: prefiere });
+  const r = await fetch(st.cfg.url + ruta, { method: metodo, headers: cab, body: cuerpo ? JSON.stringify(cuerpo) : undefined });
   if (r.status === 401) { st.ses = null; guardar("lo_ses", null); throw new Error("login"); }
   if (!r.ok) throw new Error("La nube respondió " + r.status);
-  return r.json();
+  const texto = await r.text();
+  return texto ? JSON.parse(texto) : null;
 }
 function rango() {
   const r = st.f.rango;
@@ -206,17 +246,34 @@ function rango() {
   return [hoyIso(), hoyIso()];
 }
 async function cargar() {
-  if (st.demo) { st.datos = demoDatos(); st.actualizado = new Date(Date.now() - 60000).toISOString(); st.act = demoAct(); st.error = ""; if (st.vista === "finanzas") await cargarFin(); return pintar(); }
+  if (st.demo) {
+    const act = new Date(Date.now() - 60000).toISOString();
+    st.por = { minimarket: { datos: demoDatos("minimarket"), actualizado: act }, botilleria: { datos: demoDatos("botilleria"), actualizado: act } };
+    elegir(); st.act = demoAct(); await cargarPend(); st.error = ""; if (!Object.keys(st.inv).length) st.inv = demoInv();
+    if (st.vista === "finanzas") await cargarFin(); return pintarSuave();
+  }
   if (!st.cfg || !st.ses) { if (!$("#f-entrar")) pintar(); return; }
   $("#estado").textContent = "Actualizando…";
   try {
-    const e = await api("/rest/v1/estado?id=eq.local&select=datos,actualizado");
-    st.datos = e[0]?.datos || null; st.actualizado = e[0]?.actualizado || null;
-    await cargarAct(); if (st.vista === "finanzas") await cargarFin(); st.error = "";
+    const e = await api("/rest/v1/estado?id=in.(local,minimarket)&select=id,datos,actualizado");
+    st.por = {}; for (const f of e) st.por[f.id === "local" ? "botilleria" : f.id] = f;
+    elegir();
+    await cargarRev(); await cargarAct(); await cargarPend(); if (st.vista === "finanzas") await cargarFin();
+    if (st.vista === "inventario") await cargarInv(); if (st.vista === "mensajes") await cargarOrd(); st.error = "";
   } catch (err) {
     if (err.message === "login") { st.ses = null; } else st.error = esRed(err) ? "Sin internet o la nube no responde" : err.message;
   }
-  pintar();
+  pintarSuave();
+}
+function elegir() {              // con un local elegido, todo es de ese local
+  const f = st.por[st.local || Object.keys(st.por)[0]] || {};
+  st.datos = f.datos || null; st.actualizado = f.actualizado || null;
+  st.fin.local = st.local;
+}
+function pintarSuave() {         // la recarga automática no borra lo que estás escribiendo
+  const a = document.activeElement;
+  if (a && $("#app").contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && a.type !== "date") return;
+  const y = scrollY; pintar(); scrollTo(0, y);
 }
 /* ---------------- finanzas (2.6) ---------------- */
 function finRango() {
@@ -227,17 +284,20 @@ function finRango() {
 }
 async function cargarFin() {
   st.finError = "";
-  if (st.demo) { const d = demoFin(); st.finLocales = ["botilleria"]; st.finDatos = st.fin.modo === "dia" ? d.dia(st.fin.dia) : null; st.finLista = st.fin.modo === "rango" ? d.lista(...finRango()) : []; return; }
+  if (st.demo) {
+    const de = l => Object.assign(demoFin(l), { l });
+    if (st.fin.modo === "dia") { st.finDias = cuales().map(l => Object.assign({}, de(l).dia(st.fin.dia), { _local: l })); st.finDatos = st.local ? st.finDias[0] : null; }
+    else st.finLista = cuales().flatMap(l => de(l).lista(...finRango()).map(x => Object.assign(x, { _local: l })));
+    st.finCargado = st.fin.modo + st.fin.dia + st.fin.rango + st.fin.local; return;
+  }
   try {
     if (st.fin.modo === "dia") {
       const filas = await api(`/rest/v1/finanzas_dia?dia=eq.${st.fin.dia}&select=local_id,datos,actualizado`);
-      st.finLocales = filas.map(f => f.local_id);
-      const f = filas.find(x => x.local_id === st.fin.local) || filas[0];
-      st.finDatos = f ? Object.assign({}, f.datos, { _local: f.local_id, _act: f.actualizado }) : null;
+      st.finDias = filas.map(f => Object.assign({}, f.datos, { _local: f.local_id, _act: f.actualizado }));
+      st.finDatos = st.local ? st.finDias.find(x => x._local === st.local) || null : null;
     } else {
       const [d1, d2] = finRango();
       const filas = await api(`/rest/v1/finanzas_dia?dia=gte.${d1}&dia=lte.${d2}&select=local_id,dia,resumen&order=dia.desc`);
-      st.finLocales = [...new Set(filas.map(f => f.local_id))];
       st.finLista = filas.filter(f => !st.fin.local || f.local_id === st.fin.local).map(f => Object.assign({}, f.resumen, { _local: f.local_id }));
     }
     st.finCargado = st.fin.modo + st.fin.dia + st.fin.rango + st.fin.local;
@@ -258,24 +318,46 @@ function finControles() {
   const f = st.fin, modos = [["dia", "Día"], ["7", "7 días"], ["30", "30 días"], ["mes", "Este mes"], ["mesant", "Mes anterior"]];
   const on = k => (k === "dia" ? f.modo === "dia" : f.modo === "rango" && f.rango === k) ? "on" : "";
   let h = `<div class="scroll">${modos.map(([k, t]) => `<button class="f ${on(k)}" data-fm="${k}">${t}</button>`).join("")}</div>`;
-  if (st.finLocales.length > 1 || f.local) h += `<div class="scroll">${(f.modo === "rango" ? [["", "Todos"]] : []).concat(st.finLocales.map(l => [l, l])).map(([k, t]) => `<button class="f ${f.local === k || (!f.local && f.modo === "dia" && st.finDatos?._local === k) ? "on" : ""}" data-floc="${esc(k)}">${esc(t.charAt(0).toUpperCase() + t.slice(1))}</button>`).join("")}</div>`;
   if (f.modo === "dia") h += `<div class="fbar"><button class="nv" data-fmov="-1" aria-label="Día anterior">‹</button><input type="date" id="fdia" value="${f.dia}" max="${hoyIso()}"><button class="nv" data-fmov="1" aria-label="Día siguiente" ${f.dia >= hoyIso() ? "disabled style=\"opacity:.35\"" : ""}>›</button></div>`;
   return h;
 }
 function vFinanzas() {
   let h = finControles();
   if (st.finError) return h + `<div class="aviso rd">${esc(st.finError)}</div>`;
+  if (st.fin.modo === "dia" && !st.local) return h + vFinDos(st.finDias);
   return h + (st.fin.modo === "dia" ? vFinDia(st.finDatos) : vFinRango(st.finLista));
+}
+// Las transferencias de Mercado Pago a tu otra cuenta son de los dos locales juntos y cada computador informa las
+// mismas: se ven solo en «Los dos» y cada una se cuenta una vez.
+const esTransfe = r => String(r.titulo || "").startsWith("Transferido de MP");
+function vTransfe(dias) {
+  const con = dias.map(d => d.mercado_pago).filter(Boolean); if (!con.length) return "";
+  const r = Object.values(Object.fromEntries(con.flatMap(m => m.retiros || []).map(x => [x.id, x]))).sort((a, b) => a.hora < b.hora ? 1 : -1);
+  return `<div class="card"><h2>Transferencias a tu otra cuenta <span>${clp(r.reduce((a, x) => a + x.monto, 0))}</span></h2>${r.map(x => `<div class="li"><div class="h">${esc(x.hora)}</div><div class="m">Retiro de Mercado Pago<small>op. ${esc(x.id)}</small></div><div class="v">${clp(x.monto)}</div></div>`).join("") || `<p class="vacio">${con.some(m => m.retiros_disponibles) ? "No hubo transferencias este día." : "Aún no llega el primer reporte de retiros de Mercado Pago (puede tardar hasta una hora)."}</p>`}<p class="nota" style="margin-top:4px">Es plata de los dos locales juntos.</p></div>`;
+}
+function vFinDos(dias) {         // los dos locales, un día: el total y un resumen de cada uno
+  if (!dias.length) return vFinDia(null);
+  const s = k => dias.reduce((a, d) => a + ((d.metricas || {})[k] || 0), 0);
+  return `<section class="hero" style="border-radius:22px;margin:0 0 12px"><div class="lb" style="padding-top:14px">${nombreDia(st.fin.dia)} · los dos locales</div><div class="big">${clp(s("bruto"))}</div>
+    <div class="row"><span class="chip">${s("ventas")} ventas</span><span class="chip">Margen ${clp(s("margen"))}</span><span class="chip">IVA ${clp(s("iva"))}</span></div></section>` +
+    dias.map(d => { const m = d.metricas || {}, rojos = revPend(d).filter(r => r.nivel === "rojo").length; return `<div class="card"><h2>${pillLocal(d._local)} ${pillCaja(d.caja)}</h2>
+      <div class="kv tot" style="border:0;margin:0;padding-top:0"><span>Vendido</span><span>${clp(m.bruto)}</span></div>
+      <div class="kv"><span>Ventas · ticket</span><span>${m.ventas || 0} · ${clp(m.ticket)}</span></div>
+      ${(d.medios || []).map(x => `<div class="kv"><span>${esc(x.medio)}</span><span>${clp(x.total)}</span></div>`).join("")}
+      <div class="kv"><span>Margen</span><span>${clp(m.margen)}</span></div>
+      ${rojos ? `<div class="kv" style="color:var(--rd2)"><span>Urgente para revisar</span><span>${rojos}</span></div>` : ""}
+      <button class="mas" data-loc="${d._local}">Ver todo el día de ${LOCALES[d._local]?.n || esc(d._local)}</button></div>`; }).join("") + vTransfe(dias);
 }
 function vFinDia(d) {
   if (!d) return `<div class="card"><h2>${nombreDia(st.fin.dia)}</h2><p class="vacio">No hay datos de este día. Si hubo ventas, en el computador de ventas presiona Ajustes › App del celular › «Subir historial de Finanzas».</p></div>`;
-  const m = d.metricas || {}, c = d.caja || {}, rev = d.revisiones || [], ventas = d.ventas || [];
+  const m = d.metricas || {}, c = d.caja || {}, todasRev = (d.revisiones || []).filter(r => !esTransfe(r)), rev = revPend(d), ventas = d.ventas || [];
   const rojos = rev.filter(r => r.nivel === "rojo").length, amar = rev.filter(r => r.nivel === "amarillo").length;
   let h = `<section class="hero" style="margin-top:0;border-radius:22px;margin:0 0 12px"><div class="lb" style="padding-top:14px">${nombreDia(st.fin.dia)} · vendido</div><div class="big">${clp(m.bruto)}</div>
     <div class="row"><span class="chip">${m.ventas} venta${m.ventas === 1 ? "" : "s"}</span><span class="chip">Ticket ${clp(m.ticket)}</span><span class="chip">${(d.boletas || {}).cantidad || 0} boletas</span>${m.anuladas ? `<span class="chip">${m.anuladas} anulada${m.anuladas === 1 ? "" : "s"}</span>` : ""}</div></section>`;
   // revisiones
   h += `<div class="card"><h2>Revisión del día <span>${rojos ? `<span class="pill rd">${rojos} urgente${rojos === 1 ? "" : "s"}</span> ` : ""}${amar ? `<span class="pill am">${amar} para mirar</span>` : ""}${!rojos && !amar ? `<span class="pill">Todo en orden</span>` : ""}</span></h2>
-    ${rev.map(r => `<div class="rv"><span class="dot ${r.nivel}"></span><div class="m">${esc(r.titulo)}${r.detalle ? `<small>${esc(r.detalle)}</small>` : ""}</div></div>`).join("") || `<p class="vacio">Sin movimientos.</p>`}</div>`;
+    ${rev.map(r => `<div class="rv"><span class="dot ${r.nivel}"></span><div class="m">${esc(r.titulo)}${r.detalle ? `<small>${esc(r.detalle)}</small>` : ""}${r.nivel === "ok" ? "" : botonesRev(claveFin(d, r))}</div></div>`).join("") || `<p class="vacio">${todasRev.length ? "Todo revisado." : "Sin movimientos."}</p>`}
+    ${todasRev.filter(r => st.rev[claveFin(d, r)]).map(r => `<div class="pen" style="color:var(--sub)"><div class="t">${esc(r.titulo)}</div>${marcaRev(claveFin(d, r))}</div>`).join("")}</div>`;
   // desglose del dinero
   const medios = d.medios || [], tot = medios.reduce((a, x) => a + x.total, 0);
   h += `<div class="card"><h2>Desglose del dinero</h2>${medios.length ? medios.map(x => `<div class="bar"><div class="t"><span>${esc(x.medio)}</span><span><b>${clp(x.total)}</b> <i>${x.n} pago${x.n === 1 ? "" : "s"}</i></span></div><div class="r"><div style="width:${tot ? Math.max(2, Math.round(x.total / tot * 100)) : 0}%"></div></div></div>`).join("") : `<p class="vacio">Sin ventas.</p>`}
@@ -287,6 +369,17 @@ function vFinDia(d) {
     <div class="kv"><span>Descuentos otorgados</span><span>${clp(m.descuentos)}</span></div>
     <div class="kv"><span>Mermas (a costo)</span><span>${clp(m.mermas)}</span></div>
     ${m.anuladas ? `<div class="kv"><span>Ventas anuladas</span><span>${clp(m.anulado_total)}</span></div>` : ""}</div></div>`;
+  // boletas electrónicas propias (cada local sube solo las suyas)
+  const E = d.dte;
+  if (E) h += `<div class="card"><h2>Boletas electrónicas <span>${esc(E.local_nombre)}</span></h2>
+    <div class="kv"><span>Emitidas</span><span>${E.cantidad}</span></div>
+    <div class="kv"><span>Folios</span><span>${E.primero} a ${E.ultimo}</span></div>
+    <div class="kv"><span>Neto</span><span>${clp(E.neto)}</span></div>
+    <div class="kv"><span>IVA</span><span>${clp(E.iva)}</span></div>
+    <div class="kv tot"><span>Total</span><span>${clp(E.total)}</span></div>
+    ${Object.entries(E.estados || {}).map(([k, n]) => `<div class="kv"><span>${esc(k)}</span><span>${n}</span></div>`).join("")}
+    ${E.notas_credito ? `<div class="kv"><span>Con nota de crédito</span><span>${E.notas_credito}</span></div>` : ""}
+    ${(E.problemas || []).map(p => `<div class="rv"><span class="dot rojo"></span><div class="m">Folio ${esc(p.folio)}${p.venta ? " · venta N° " + esc(p.venta) : ""}<small>${esc(p.detalle || p.estado)}</small></div></div>`).join("")}</div>`;
   // caja
   h += `<div class="card"><h2>Efectivo de caja ${pillCaja(c)}</h2>
     <div class="kv"><span>Quedó del día anterior</span><span>${clp(c.fondo)}</span></div>
@@ -315,7 +408,7 @@ function vFinDia(d) {
     <div class="scroll">${filtros.map(([k, t]) => `<button class="f ${F.filtro === k ? "on" : ""}" data-ffil="${esc(k)}">${t}</button>`).join("")}</div>
     <input class="busca" id="busca-v" type="search" placeholder="Buscar N°, boleta, transacción, vendedor…" value="${esc(F.q)}" autocomplete="off">
     ${lista.slice(0, nv).map(v => `<div class="vta ${v.anulada ? "anul" : ""}"><div class="a"><b>${esc(v.hora)} · N° ${esc(v.id)}</b><b>${clp(v.total)}</b></div>
-      <small>${esc(v.vendedor)} · ${v.boleta ? "boleta " + esc(v.boleta) : `<span style="color:var(--rd2)">sin boleta</span>`}${v.descuento ? " · desc. " + clp(v.descuento) : ""}${v.vuelto ? " · vuelto " + clp(v.vuelto) : ""}</small>
+      <small>${esc(v.vendedor)} · ${v.boleta ? "boleta " + esc(v.boleta) + (v.dte ? " · " + esc(v.dte.estado) : "") : `<span style="color:var(--rd2)">sin boleta</span>`}${v.descuento ? " · desc. " + clp(v.descuento) : ""}${v.vuelto ? " · vuelto " + clp(v.vuelto) : ""}</small>
       <small>${(v.pagos || []).map((p, i) => { const c = p.medio === MP ? ((cru[v.id] || []).find(x => x.monto_venta === p.monto) || (cru[v.id] || [])[0]) : null; return `${esc(p.medio)} ${clp(p.monto)}${c ? (c.estado === "ok" && c.pago_id ? ` · <span style="color:var(--ok)">✓ op. ${esc(c.pago_id)}</span>` : ` · <span style="color:${c.estado === "espera" ? "var(--am2)" : "var(--rd2)"}">${esc((EST_MP[c.estado] || ["", c.estado])[1])}${c.pago_id ? " op. " + esc(c.pago_id) : ""}</span>`) : (p.transaccion ? " · op. " + esc(p.transaccion) : "")}`; }).join(" + ")}</small>
       ${v.anulada ? `<small style="color:var(--rd2)">ANULADA${v.motivo_anulacion ? " · " + esc(v.motivo_anulacion) : ""}</small>` : ""}</div>`).join("") || `<p class="vacio">No hay ventas con este filtro.</p>`}
     ${lista.length > nv ? `<button class="mas" data-vermas="ventas">Ver las ${lista.length} ventas</button>` : ""}</div>`;
@@ -354,7 +447,6 @@ function vFinMP(mp) {
     ${(mp.otros_locales || []).map(o => `<p class="nota" style="margin-top:4px">Además ${o.cobros} cobro${o.cobros === 1 ? "" : "s"} por ${clp(o.cobrado)} en la máquina de ${esc(o.local)} (no se cuentan aquí).</p>`).join("")}
     ${mp.sucursales_asignadas ? "" : `<p class="nota" style="margin-top:4px">Ojo: aún no se asignan las sucursales de Mercado Pago a cada local (Ajustes › Mercado Pago en el computador). Por ahora se cuentan los cobros de todas las máquinas.</p>`}
     ${mp.actualizado ? `<p class="nota" style="margin-top:4px">Mercado Pago consultado a las ${esc(mp.actualizado.slice(11, 16))}</p>` : ""}</div>`;
-  h += `<div class="card"><h2>Transferencias a tu otra cuenta <span>${clp(mp.retirado)}</span></h2>${(mp.retiros || []).map(r => `<div class="li"><div class="h">${esc(r.hora)}</div><div class="m">Retiro de Mercado Pago<small>op. ${esc(r.id)}</small></div><div class="v">${clp(r.monto)}</div></div>`).join("") || `<p class="vacio">${mp.retiros_disponibles ? "No hubo transferencias este día." : "Aún no llega el primer reporte de retiros de Mercado Pago (puede tardar hasta una hora)."}</p>`}<p class="nota" style="margin-top:4px">Los retiros son de toda la cuenta de Mercado Pago (incluye la plata de todas las sucursales).</p></div>`;
   if (sv.length) h += `<div class="card"><h2>Cobros en MP sin venta <span class="pill rd">${sv.length}</span></h2>${sv.map(p => `<div class="li"><div class="h">${esc(p.hora)}</div><div class="m">Op. ${esc(p.pago_id)}<small>${esc(p.estado)}${p.sucursal ? " · " + esc(p.sucursal) : ""}${p.descripcion ? " · " + esc(p.descripcion) : ""}</small></div><div class="v">${clp(p.monto)}</div></div>`).join("")}</div>`;
   const orden = { sin_cobro: 0, monto: 0, estado: 0, anulada_cobrada: 0, probable: 1, espera: 2, ok: 3 };
   const lista = cruce.slice().sort((a, b) => (orden[a.estado] ?? 3) - (orden[b.estado] ?? 3) || String(b.hora).localeCompare(String(a.hora)));
@@ -370,9 +462,12 @@ function vFinRango(lista) {
   const difs = lista.filter(x => x.caja && x.caja.diferencia), dif = difs.reduce((a, x) => a + x.caja.diferencia, 0);
   const sinCerrar = lista.filter(x => x.caja && !x.caja.cerrado && x.dia < hoyIso() && (x.metricas || {}).ventas).length;
   const ret = lista.reduce((a, x) => a + ((x.caja || {}).retiros || 0), 0);
-  const rojos = lista.reduce((a, x) => a + ((x.alertas || {}).rojo || 0), 0);
+  const vistos = Object.keys(st.rev), quedan = (x, nivel) => Math.max(0, ((x.alertas || {})[nivel] || 0) - vistos.filter(k => k.startsWith(`fin:${x._local}:${x.dia}:${nivel}:`)).length);
+  const rojos = lista.reduce((a, x) => a + quedan(x, "rojo"), 0);
+  const porDiaMP = {}; for (const x of lista) if (x.mp) porDiaMP[x.dia] = Math.max(porDiaMP[x.dia] || 0, x.mp.retirado || 0);
+  const transferido = Object.values(porDiaMP).reduce((a, x) => a + x, 0);
   const mpDias = lista.filter(x => x.mp), sumMP = k => mpDias.reduce((a, x) => a + (x.mp[k] || 0), 0);
-  const porDia = {}; for (const x of lista) { const o = porDia[x.dia] ||= { dia: x.dia, total: 0, ventas: 0, caja: [], rojo: 0, amarillo: 0 }; o.total += (x.metricas || {}).bruto || 0; o.ventas += (x.metricas || {}).ventas || 0; o.caja.push(x.caja); o.rojo += (x.alertas || {}).rojo || 0; o.amarillo += (x.alertas || {}).amarillo || 0; }
+  const porDia = {}; for (const x of lista) { const o = porDia[x.dia] ||= { dia: x.dia, total: 0, ventas: 0, caja: [], rojo: 0, amarillo: 0 }; o.total += (x.metricas || {}).bruto || 0; o.ventas += (x.metricas || {}).ventas || 0; o.caja.push(x.caja); o.rojo += quedan(x, "rojo"); o.amarillo += quedan(x, "amarillo"); }
   const dias = Object.values(porDia).sort((a, b) => b.dia.localeCompare(a.dia)), max = Math.max(1, ...dias.map(x => x.total));
   const [d1, d2] = finRango();
   return `<section class="hero" style="border-radius:22px;margin:0 0 12px"><div class="lb" style="padding-top:14px">${fechaCorta(d1)} al ${fechaCorta(d2)} · vendido</div><div class="big">${clp(total)}</div>
@@ -388,7 +483,7 @@ function vFinRango(lista) {
     <div class="mini"><div class="l">Días sin cerrar · urgentes</div><div class="n" style="color:${sinCerrar || rojos ? "var(--rd2)" : "inherit"}">${sinCerrar} · ${rojos}</div></div>
     ${mpDias.length ? `<div class="mini"><div class="l">Comisiones Mercado Pago</div><div class="n">${clp(sumMP("comision"))}</div></div>
     <div class="mini"><div class="l">Neto Mercado Pago</div><div class="n">${clp(sumMP("neto"))}</div></div>
-    <div class="mini"><div class="l">Transferido a tu cuenta</div><div class="n">${clp(sumMP("retirado"))}</div></div>
+    ${st.local ? "" : `<div class="mini"><div class="l">Transferido a tu cuenta</div><div class="n">${clp(transferido)}</div></div>`}
     <div class="mini"><div class="l">MP sin cuadrar</div><div class="n" style="color:${sumMP("problemas") ? "var(--rd2)" : "inherit"}">${sumMP("problemas")}</div></div>` : ""}
   </div>
   <div class="card"><h2>Desglose por medio de pago</h2>${barras(Object.values(medios).sort((a, b) => b.total - a.total), "medio", total)}</div>
@@ -396,22 +491,41 @@ function vFinRango(lista) {
   <div class="card"><h2>Día a día <span>toca un día para ver todo</span></h2>${dias.map(x => { const c = x.caja.length === 1 ? x.caja[0] : null; return `<button class="ddia" data-fabrir="${x.dia}"><div class="m">${nombreDia(x.dia)}<small>${x.ventas} ventas${x.rojo ? ` · <span style="color:var(--rd2)">${x.rojo} urgente${x.rojo === 1 ? "" : "s"}</span>` : ""}${x.amarillo ? ` · ${x.amarillo} para mirar` : ""}</small></div>${pillCaja(c)}<div class="v">${clp(x.total)}</div></button>`; }).join("")}</div>`;
 }
 
+const localDe = a => Number(a.id) >= TRAMO_MINI ? "minimarket" : "botilleria";
+const delLocal = () => st.act.filter(a => !st.local || localDe(a) === st.local);
+const persona = a => String(a.usuario || "(sin nombre)").replace(/ \(Minimarket\)$/, "");
 async function cargarAct() {
   if (st.demo) { st.act = demoAct(); return; }
   const [d1, d2] = rango();
-  st.act = await api(`/rest/v1/actividad?select=*&dia=gte.${d1}&dia=lte.${d2}&order=id.desc&limit=2000`);
+  st.act = await api(`/rest/v1/actividad?select=*&dia=gte.${d1}&dia=lte.${d2}${sinMenores()}&order=fecha.desc,id.desc&limit=2000`);
 }
 
 /* ---------------- pantallas ---------------- */
 function estadoTexto() {
   if (st.demo) return ["Demostración · datos de ejemplo", false];
   if (st.error) return [st.error, true];
-  if (!st.actualizado) return ["Aún no llegan datos del local", true];
-  const min = Math.round((Date.now() - new Date(st.actualizado)) / 60000);
-  if (min < 1) return ["Actualizado recién", false];
-  if (min < 10) return [`Actualizado hace ${min} min`, false];
-  const t = min < 120 ? `${min} min` : `${Math.round(min / 60)} h`;
-  return [`Sin datos nuevos hace ${t}`, true];
+  const hay = cuales().filter(l => st.por[l]?.actualizado);
+  if (!hay.length) return [`Aún no llegan datos ${st.local ? "de " + LOCALES[st.local].n : "de los locales"}`, true];
+  const min = l => Math.round((Date.now() - new Date(st.por[l].actualizado)) / 60000);
+  const hace = m => m < 1 ? "recién" : m < 120 ? `hace ${m} min` : `hace ${Math.round(m / 60)} h`;
+  const viejos = hay.filter(l => min(l) >= 10);
+  if (viejos.length) return [viejos.map(l => `${LOCALES[l].n}: sin datos nuevos ${hace(min(l))}`).join(" · "), true];
+  return ["Actualizado " + hace(Math.max(...hay.map(min))), false];
+}
+function vDos() {                // Inicio con los dos locales
+  const hay = Object.keys(LOCALES).filter(l => st.por[l]?.datos), s = k => hay.reduce((a, l) => a + (st.por[l].datos.hoy?.[k] || 0), 0);
+  return `<section class="hero"><div class="lb">Vendido hoy en los dos locales</div><div class="big">${clp(s("total"))}</div>
+    <div class="row"><span class="chip">${s("ventas")} ventas</span><span class="chip">Margen ${clp(s("margen"))}</span></div></section>` +
+    Object.keys(LOCALES).map(l => {
+      const d = st.por[l]?.datos; if (!d) return `<div class="card"><h2>${pillLocal(l)}</h2><p class="vacio">Todavía no llegan datos de este local.</p></div>`;
+      const h = d.hoy, rev = pendientes(l).length, n = alertasStock(l).length;
+      return `<div class="card"><h2>${pillLocal(l)} <span>${d.turno ? "En caja: " + esc(d.turno.vendedor) : "Nadie en caja"}</span></h2>
+        <div class="kv tot" style="border:0;margin:0;padding-top:0"><span>Vendido hoy</span><span>${clp(h.total)}</span></div>
+        <div class="kv"><span>Ventas · ticket</span><span>${h.ventas} · ${clp(h.ticket)}</span></div>
+        <div class="kv"><span>Debe haber en caja</span><span>${clp(d.caja?.esperado)}</span></div>
+        <div class="kv"><span>Por cuadrar</span><span style="color:${rev ? "var(--am2)" : "inherit"}">${rev}</span></div>
+        <div class="kv"><span>Alertas de stock</span><span style="color:${n ? "var(--cl)" : "inherit"}">${n}</span></div>
+        <button class="mas" data-loc="${l}">Ver ${LOCALES[l].n}</button></div>`; }).join("");
 }
 function barras(lista, clave, total) {
   if (!lista.length) return `<p class="vacio">Sin ventas todavía.</p>`;
@@ -421,15 +535,14 @@ function vHoy(d) {
   const h = d.hoy, total = h.total || 0, hist = d.historial || [], max = Math.max(1, ...hist.map(x => x.total));
   const varia = h.variacion == null ? "" : `<span class="chip">${h.variacion >= 0 ? "▲" : "▼"} ${Math.abs(Math.round(h.variacion))}% vs. semana pasada</span>`;
   const t = d.turno ? `<span class="chip">En caja: ${esc(d.turno.vendedor)} desde las ${esc(d.turno.desde)}</span>` : `<span class="chip">Nadie en caja</span>`;
-  const al = d.alertas || {}, nAl = (al.stock_bajo || []).length + (al.por_vencer || []).length + (al.vencidos || []).length;
-  const rev = st.act.filter(esRevisar).filter(a => a.dia === hoyIso()).length;
+  const nAl = alertasStock(st.local).length, rev = pendientes(st.local).length;
   return `<section class="hero"><div class="lb">Vendido hoy</div><div class="big">${clp(total)}</div>
     <div class="row"><span class="chip">${h.ventas} venta${h.ventas === 1 ? "" : "s"}</span><span class="chip">Ticket ${clp(h.ticket)}</span>${varia}${t}</div></section>
   <div class="grid2" style="margin-bottom:12px">
     <button class="mini" data-ir="caja" style="text-align:left"><div class="l">Debe haber en caja</div><div class="n">${clp(d.caja?.esperado)}</div></button>
-    <button class="mini" data-ir="actividad" style="text-align:left"><div class="l">Para revisar hoy</div><div class="n" style="color:${rev ? "var(--am2)" : "inherit"}">${rev}</div></button>
+    <button class="mini" data-ir="porcuadrar" style="text-align:left"><div class="l">Por cuadrar</div><div class="n" style="color:${rev ? "var(--am2)" : "inherit"}">${rev}</div></button>
     <div class="mini"><div class="l">Margen del día</div><div class="n">${clp(h.margen)}</div></div>
-    <button class="mini" data-ir="stock" style="text-align:left"><div class="l">Alertas de stock</div><div class="n" style="color:${nAl ? "var(--cl)" : "inherit"}">${nAl}</div></button>
+    <button class="mini" data-ir="porcuadrar" style="text-align:left"><div class="l">Alertas de stock</div><div class="n" style="color:${nAl ? "var(--cl)" : "inherit"}">${nAl}</div></button>
   </div>
   <div class="card"><h2>Medios de pago</h2>${barras(d.pagos || [], "medio", total)}</div>
   <div class="card"><h2>Por vendedor</h2>${barras(d.vendedores || [], "vendedor", total)}</div>
@@ -438,44 +551,172 @@ function vHoy(d) {
   <div class="card"><h2>Últimas ventas <span>${(d.ultimas_ventas || []).length}</span></h2>${(d.ultimas_ventas || []).slice(0, 15).map(v => `<div class="li"><div class="h">${esc(v.hora)}</div><div class="m">N° ${esc(v.id)} · ${esc(v.vendedor)}<small>${esc(v.medio)}${v.boleta ? " · boleta " + esc(v.boleta) : ""}</small></div><div class="v">${clp(v.total)}</div></div>`).join("") || `<p class="vacio">Sin ventas todavía.</p>`}</div>`;
 }
 function esRevisar(a) { return a.revisar || (a.resultado && a.resultado !== "OK") || REVISAR.some(x => String(a.accion || "").startsWith(x)); }
+/* ---------------- qué mostrar, qué avisar y qué ya se revisó ---------------- */
+// [clave, título, ejemplo, cómo empieza la acción, se muestra si no se ha elegido]
+const TIPOS = [
+  ["carrito", "Movimientos del carrito", "Agregó, quitó o cambió cantidades; sin stock; venta en pausa", ["Agregó al carrito", "Quitó del carrito", "Cambió la cantidad en el carrito", "Intentó agregar", "Intentó subir", "Pausó una venta", "Retomó una venta"], false],
+  ["cancelado", "Cobros cancelados", "Abrió el cobro y lo canceló, o vació la boleta", ["Abrió el cobro y lo canceló", "Vació la boleta"], true],
+  ["cajonventa", "Cajón abierto por una venta", "Al cobrar en efectivo. A mano se muestra siempre", [], false],
+  ["sesion", "Entradas y salidas", "Inició o cerró sesión, abrió el programa", ["Inició sesión", "Cerró sesión", "Abrió el programa", "Cerró el programa", "Pidió autorización"], false],
+  ["secciones", "Secciones que abren", "Abrió Venta, Productos, Informes…", ["Abrió la sección"], false],
+  ["impresion", "Impresiones y avisos en pantalla", "Imprimió el comprobante, exportó un Excel", ["Imprimió", "Reimprimió", "Exportó", "Se le avisó"], false],
+  ["productos", "Cambios de productos y precios", "Creó, modificó, foto, alias, modificación masiva", ["Creó un producto", "Creó una promoción", "Modificó un producto", "Modificó una promoción", "Modificación masiva", "Cambió la foto", "Agregó un alias", "Quitó un alias", "Completó marcas"], true],
+  ["ventas", "Ventas", "Cada venta hecha", ["Vendió"], true],
+];
+const AVISOS = [["cajon", "Cajón abierto a mano"], ["anulacion", "Venta anulada"], ["retiro", "Retiro de dinero"], ["faltante", "Cierre que no cuadra"], ["cancelado", "Cobro cancelado"], ["quito", "Quitó algo del carrito"], ["clave", "Clave o credencial incorrecta"], ["precios", "Cambio de precio o producto"], ["merma", "Merma registrada"], ["respaldo", "Respaldo restaurado"], ["errores", "Errores del programa"], ["cierre", "Resumen del cierre del día"], ["mp", "Mercado Pago no cuadra"]];
+const norm = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ \((celular|minimarket)\)/g, "").trim();
+const muestra = k => st.pref.tipos[k] ?? TIPOS.find(t => t[0] === k)[4];
+const silenc = p => st.pref.silenciados.some(x => norm(x) === norm(p));
+const tipoDe = a => { const ac = String(a.accion || ""); if (ac.startsWith("Abrió el cajón") && String(a.detalle || "").startsWith("Venta N°")) return "cajonventa"; return TIPOS.find(t => t[3].some(p => ac.startsWith(p)))?.[0]; };
+// Una clave mala se muestra siempre: puede ser OTRA persona usando ese nombre
+const esClave = a => /^(Contraseña incorrecta|Credencial no reconocida|Clave del administrador|Ingreso rechazado)/.test(a.accion || "");
+const oculto = a => { const t = tipoDe(a); return (t && !muestra(t)) || (silenc(persona(a)) && !esClave(a)); };
+// lo que está apagado ni se descarga: así los 1.000 registros que entrega la nube alcanzan para lo importante
+const sinMenores = () => st.ocultos ? "" : TIPOS.filter(t => !muestra(t[0])).flatMap(t => t[3]).map(p => `&accion=not.like.${encodeURIComponent(p + "*")}`).join("");
+
+const claveAct = a => "act:" + a.id;
+const claveFin = (d, r) => `fin:${d._local}:${d.dia || st.fin.dia}:${r.nivel}:${r.titulo}`.slice(0, 390);
+const revPend = d => (d.revisiones || []).filter(r => !esTransfe(r) && !st.rev[claveFin(d, r)]);
+const pendientes = l => st.pend.filter(a => localDe(a) === l && esRevisar(a) && !oculto(a) && !st.rev[claveAct(a)]);
+function alertasStock(l) {       // un aviso de stock eliminado vuelve a los 7 días si sigue igual
+  const a = st.por[l]?.datos?.alertas || {}, fila = (x, que, texto, cls) => ({ id: `stock:${l}:${que}:${x.nombre}:${que === "bajo" ? "" : x.vence}`.slice(0, 390), l, nombre: x.nombre, texto, cls });
+  return [...(a.vencidos || []).map(x => fila(x, "vencido", `Venció ${fechaCorta(x.vence)} · quedan ${x.stock}`, "rd")),
+    ...(a.por_vencer || []).map(x => fila(x, "vence", `Vence ${fechaCorta(x.vence)} · quedan ${x.stock}`, "am")),
+    ...(a.stock_bajo || []).map(x => fila(x, "bajo", `Quedan ${x.stock} · aviso en ${x.minimo}`, "am"))]
+    .filter(x => { const r = st.rev[x.id]; return !r || Date.now() - new Date(r.creado) > 7 * 864e5; });
+}
+async function cargarRev() {
+  try {
+    if (leer("lo_solo_aqui")) {          // se marcó antes de crear las tablas: ahora se sube
+      await api("/rest/v1/revisados?select=id&limit=1");
+      const f = Object.values(st.rev).map(({ id, estado }) => ({ id, estado })); if (f.length) await subirRev(f);
+      if (st.pref.actualizado) await subirPref();
+      guardar("lo_solo_aqui", null);
+    }
+    const [p, r] = await Promise.all([api("/rest/v1/preferencias?id=eq.general&select=datos,actualizado"), api("/rest/v1/revisados?select=id,estado,correo,creado&order=creado.desc&limit=1000")]);
+    if (p[0]) { st.pref = Object.assign({ tipos: {}, silenciados: [], avisos: {} }, p[0].datos, { actualizado: p[0].actualizado }); guardar("lo_pref", st.pref); }
+    st.rev = Object.fromEntries(r.map(x => [x.id, x])); guardar("lo_rev", st.rev); st.revError = "";
+  } catch (err) { if (!faltaTabla(err)) throw err; guardar("lo_solo_aqui", true); st.revError = "Por ahora esto se guarda solo en este celular. " + FALTA_SQL; }
+}
+async function cargarPend() {    // lo pendiente de los últimos 7 días, aunque en Actividad estés mirando otra fecha
+  if (st.demo) { const r = st.f.rango; st.f.rango = "7"; st.pend = demoAct(); st.f.rango = r; return; }
+  st.pend = await api(`/rest/v1/actividad?select=*&revisar=is.true&dia=gte.${masDias(-6)}${sinMenores()}&order=fecha.desc,id.desc&limit=1000`);
+}
+async function cargarPersonas() {
+  const f = await api(`/rest/v1/actividad?select=id,usuario&dia=gte.${masDias(-30)}&accion=like.Vendi%C3%B3*&order=id.desc&limit=1000`);
+  st.vistas = [...new Set(f.map(persona))];
+}
+function pintarYa() { document.activeElement?.blur?.(); pintarSuave(); }      // cuando tocas algo se ve al tiro
+const borrarRev = async ids => { for (let i = 0; i < ids.length; i += 15) await api(`/rest/v1/revisados?id=in.(${encodeURIComponent(ids.slice(i, i + 15).map(x => JSON.stringify(x)).join(","))})`, "DELETE"); };
+const subirRev = filas => api("/rest/v1/revisados?on_conflict=id", "POST", filas, "resolution=ignore-duplicates,return=minimal");
+const subirPref = () => { const { tipos, silenciados, avisos, actualizado } = st.pref; return api("/rest/v1/preferencias?on_conflict=id", "POST", [{ id: "general", datos: { tipos, silenciados, avisos }, correo: st.ses.correo, actualizado }], "resolution=merge-duplicates,return=minimal"); };
+let ultimas = [], relojBar = 0;
+function barra(texto, deshacer = true) {
+  $("#bar span").textContent = texto; $("#bar button").style.display = deshacer ? "" : "none"; $("#bar").classList.add("on");
+  clearTimeout(relojBar); relojBar = setTimeout(() => $("#bar").classList.remove("on"), 6000);
+}
+async function marcar(ids, estado) {
+  ids = [...new Set(ids)]; if (!ids.length) return;
+  const viejos = ids.filter(i => st.rev[i]);           // un aviso de stock que volvió: se marca de nuevo
+  try {
+    if (!st.demo && !st.revError) {
+      await borrarRev(viejos); await subirRev(ids.map(id => ({ id, estado })));
+    }
+  } catch (err) { return barra(esRed(err) ? "Sin internet: no se guardó" : err.message === "login" ? "Vuelve a entrar" : err.message, false); }
+  const x = { estado, correo: st.ses?.correo || "", creado: new Date().toISOString() };
+  for (const id of ids) st.rev[id] = Object.assign({ id }, x);
+  if (!st.demo) guardar("lo_rev", st.rev);
+  ultimas = ids; const n = ids.length;
+  barra(estado === "cuadrado" ? (n === 1 ? "✓ Cuadrada" : `✓ ${n} cuadradas`) : (n === 1 ? "Aviso eliminado" : `${n} avisos eliminados`));
+  pintarYa();
+}
+async function desmarcar(ids) {
+  try { if (!st.demo && !st.revError) await borrarRev(ids); }
+  catch (err) { return barra(esRed(err) ? "Sin internet: no se guardó" : err.message, false); }
+  for (const id of ids) delete st.rev[id];
+  if (!st.demo) guardar("lo_rev", st.rev);
+  ultimas = []; barra("Volvió a pendientes", false); pintarYa();
+}
+async function guardarPref(recargar = false) {
+  pintarYa();
+  st.pref.actualizado = new Date().toISOString();
+  if (st.demo) return;
+  guardar("lo_pref", st.pref);
+  try {
+    if (!st.revError) await subirPref();
+    if (recargar) { await cargarAct(); await cargarPend(); }
+  } catch (err) { barra(esRed(err) ? "Sin internet: quedó solo en este celular" : err.message, false); }
+  pintarSuave();
+}
+// lo que tiene el computador, salvo que lo hayas cambiado aquí hace un momento y todavía no lo lea
+function avisosHoy() {
+  const hay = Object.values(st.por).filter(x => x.datos?.avisos), pc = hay.sort((a, b) => a.actualizado < b.actualizado ? 1 : -1)[0], mios = st.pref.avisos;
+  const base = Object.fromEntries(AVISOS.map(([k]) => [k, k !== "quito"]));
+  if (!Object.keys(mios).length) return Object.assign(base, pc?.datos.avisos);
+  return Object.assign(base, pc?.datos.avisos, pc && new Date(pc.actualizado) - new Date(st.pref.actualizado || 0) > 3e5 ? {} : mios);
+}
+const interruptor = (dato, k, on, t, sub = "") => `<button class="sw" role="switch" aria-checked="${!!on}" data-${dato}="${esc(k)}"><span>${esc(t)}${sub ? `<small>${esc(sub)}</small>` : ""}</span><i></i></button>`;
+function ajustesAvisos() {
+  const p = {}; for (const n of [...st.pref.silenciados, ...Object.values(st.por).flatMap(x => x.datos?.usuarios || (x.datos?.vendedores || []).map(v => v.vendedor)), ...(st.vistas || []), ...st.act.map(persona)]) if (n && !/^\(/.test(n) && !p[norm(n)]) p[norm(n)] = n.replace(/ \(celular\)$/, "");
+  const av = avisosHoy();
+  return (st.revError ? `<div class="aviso">${esc(st.revError)}</div>` : "") +
+    `<div class="card"><h2>Personas <span>apagada = no te avisa</span></h2>${Object.values(p).sort((a, b) => a.localeCompare(b, "es")).map(n => interruptor("pper", n, !silenc(n), n)).join("") || `<p class="vacio">Todavía no hay personas.</p>`}
+      <p class="nota">Lo que haga una persona apagada no aparece en Actividad ni te llega como aviso. Una clave incorrecta sí, porque puede ser otro usando su nombre.</p></div>
+    <div class="card"><h2>Qué mostrar en Actividad</h2>${TIPOS.map(([k, t, sub]) => interruptor("ptipo", k, muestra(k), t, sub)).join("")}</div>
+    <div class="card"><h2>Notificaciones que llegan</h2>${AVISOS.map(([k, t]) => interruptor("paviso", k, av[k], t)).join("")}<p class="nota">El computador del local toma los cambios en unos 2 minutos.</p></div>`;
+}
+const botonesRev = id => `<div class="acc"><button data-marca="cuadrado" data-id="${esc(id)}">✓ Cuadrar</button><button class="q" data-marca="eliminado" data-id="${esc(id)}">Eliminar aviso</button></div>`;
+const marcaRev = id => { const r = st.rev[id]; return r ? `<small>${r.estado === "cuadrado" ? "✓ Cuadrada" : "Aviso eliminado"}${r.correo ? " por " + esc(r.correo.split("@")[0]) : ""} · <button class="des" data-quitarev="${esc(id)}">Deshacer</button></small>` : ""; };
+const nombreD = dia => dia === hoyIso() ? "Hoy" : DIAS[new Date(dia + "T12:00:00").getDay()] + " " + fechaCorta(dia);
 function vActividad() {
+  const n = cuales().reduce((a, l) => a + pendientes(l).length + alertasStock(l).length, 0), todo = st.f.modo === "todo";
+  return `<div class="seg"><button class="${todo ? "" : "on"}" data-modo="revisar">Por cuadrar ${n || ""}</button><button class="${todo ? "on" : ""}" data-modo="todo">Toda la actividad</button></div>
+    ${st.revError ? `<div class="aviso">${esc(st.revError)}</div>` : ""}` + (todo ? vTodo() : vPorCuadrar());
+}
+function vPorCuadrar() {
+  const ops = cuales().flatMap(pendientes).sort((a, b) => a.fecha < b.fecha ? 1 : -1), stk = cuales().flatMap(alertasStock);
+  let dia = "", f = "";
+  for (const a of ops.slice(0, 200)) {
+    if (a.dia !== dia) { dia = a.dia; f += `<div class="dia">${nombreD(dia)}</div>`; }
+    f += `<div class="pen"><div class="t">${pillLocal(localDe(a))} <b>${esc(a.accion)}</b></div><small>${esc(String(a.fecha).slice(11, 16))} · ${esc(persona(a))}${a.detalle ? " · " + esc(a.detalle) : ""}</small>${botonesRev(claveAct(a))}</div>`;
+  }
+  return `<div class="card"><h2>Operaciones <span>últimos 7 días</span></h2>${f || `<p class="vacio">Todo cuadrado. No hay nada pendiente.</p>`}
+      ${ops.length > 1 ? `<button class="btn sec" data-todas="ops">Cuadrar las ${ops.length}</button>` : ""}</div>
+    ${stk.length ? `<div class="card"><h2>Avisos de stock <span>${stk.length}</span></h2>${stk.slice(0, 100).map(x => `<div class="li"><div class="m">${pillLocal(x.l)} ${esc(x.nombre)}<small><b style="color:var(${x.cls === "rd" ? "--rd2" : "--am2"})">${esc(x.texto)}</b></small></div><button class="des" data-marca="eliminado" data-id="${esc(x.id)}">Eliminar</button></div>`).join("")}
+      ${stk.length > 1 ? `<button class="btn sec" data-todas="stock">Eliminar los ${stk.length} avisos</button>` : ""}<p class="nota">Si el producto sigue igual, el aviso vuelve en 7 días.</p></div>` : ""}
+    <p class="nota" style="text-align:center">Cuadrar o eliminar solo limpia esta lista. El registro sigue en «Toda la actividad».</p>`;
+}
+function vTodo() {
   const f = st.f, txt = f.texto.trim().toLowerCase();
-  const base = st.act.filter(a => f.nav || a.categoria !== "Navegación");
+  const base = delLocal().filter(a => st.ocultos || !oculto(a));
   const personas = {};
   for (const a of base) {
-    const p = personas[a.usuario || "(sin nombre)"] ||= { n: 0, ventas: 0, quito: 0, cancel: 0, cajon: 0, retiros: 0, rech: 0, anul: 0 };
-    const ac = a.accion || ""; p.n++;
-    if (ac.startsWith("Vendió")) p.ventas++;
-    if (ac.startsWith("Quitó del carrito") || ac.startsWith("Vació")) p.quito++;
-    if (ac.startsWith("Abrió el cobro y lo canceló")) p.cancel++;
-    if (ac.startsWith("Abrió el cajón") && !String(a.detalle || "").startsWith("Venta N°")) p.cajon++;
-    if (ac.startsWith("Registró un retiro")) p.retiros++;
-    if (ac.startsWith("Anuló una venta")) p.anul++;
-    if (a.resultado && a.resultado !== "OK") p.rech++;
+    const p = personas[persona(a)] ||= { n: 0, ventas: 0, rev: 0 };
+    p.n++; if ((a.accion || "").startsWith("Vendió")) p.ventas++;
+    if (esRevisar(a) && !oculto(a) && !st.rev[claveAct(a)]) p.rev++;
   }
-  const lista = base.filter(a => (!f.persona || (a.usuario || "(sin nombre)") === f.persona) && (!f.revisar || esRevisar(a)) &&
+  const lista = base.filter(a => (!f.persona || persona(a) === f.persona) &&
     (!txt || [a.accion, a.detalle, a.usuario, a.resultado].join(" ").toLowerCase().includes(txt)));
   const rangos = [["hoy", "Hoy"], ["ayer", "Ayer"], ["7", "7 días"], ["30", "30 días"]];
   let dia = "", filas = "";
   for (const a of lista.slice(0, 600)) {
-    if (a.dia !== dia) { dia = a.dia; const dd = new Date(dia + "T12:00:00"); filas += `<div class="dia">${dia === hoyIso() ? "Hoy" : DIAS[dd.getDay()] + " " + fechaCorta(dia)}</div>`; }
-    const cls = a.resultado && a.resultado !== "OK" ? "rj" : (esRevisar(a) ? "rv" : "");
-    filas += `<div class="act ${cls}"><div class="h">${esc(String(a.fecha).slice(11, 16))}</div><div class="m"><b>${esc(a.usuario)}</b> · ${esc(a.accion)}${a.detalle ? `<small>${esc(a.detalle)}</small>` : ""}${a.resultado && a.resultado !== "OK" ? `<small>${esc(a.resultado)}</small>` : ""}</div></div>`;
+    if (a.dia !== dia) { dia = a.dia; filas += `<div class="dia">${nombreD(dia)}</div>`; }
+    const malo = a.resultado && a.resultado !== "OK", pend = esRevisar(a) && !oculto(a) && !st.rev[claveAct(a)];
+    filas += `<div class="act ${pend ? (malo ? "rj" : "rv") : ""}"><div class="h">${esc(String(a.fecha).slice(11, 16))}</div><div class="m">${pillLocal(localDe(a))} <b>${esc(persona(a))}</b> · ${esc(a.accion)}${a.detalle ? `<small>${esc(a.detalle)}</small>` : ""}${malo ? `<small>${esc(a.resultado)}</small>` : ""}${marcaRev(claveAct(a))}</div></div>`;
   }
-  const nRev = lista.filter(esRevisar).length;
   return `<div class="scroll">${rangos.map(([k, t]) => `<button class="f ${f.rango === k ? "on" : ""}" data-rango="${k}">${t}</button>`).join("")}
-      <button class="f ${f.revisar ? "on" : ""}" data-tog="revisar">Solo revisar</button><button class="f ${f.nav ? "on" : ""}" data-tog="nav">Ver secciones abiertas</button></div>
+      <button class="f ${st.ocultos ? "on" : ""}" data-ocultos="1">Ver lo oculto</button></div>
     <input class="busca" id="busca" type="search" placeholder="Buscar producto, boleta, acción…" value="${esc(f.texto)}" autocomplete="off">
-    <div class="grid2" style="margin-bottom:12px">${Object.entries(personas).sort((a, b) => b[1].n - a[1].n).map(([nom, p]) => {
-      const alerta = p.quito + p.cancel + p.cajon + p.rech + p.anul;
-      return `<button class="per ${f.persona === nom ? "on" : ""}" data-per="${esc(nom)}"><b>${esc(nom)}</b><small>${p.ventas} ventas · ${p.n} acciones</small><small style="color:${alerta ? "var(--am2)" : "var(--sub)"}">${p.quito} quitados · ${p.cancel} cancel. · ${p.cajon} cajón${p.retiros ? ` · ${p.retiros} retiros` : ""}${p.anul ? ` · ${p.anul} anul.` : ""}${p.rech ? ` · ${p.rech} rechazos` : ""}</small></button>`; }).join("") || `<p class="vacio">Sin actividad en este periodo.</p>`}</div>
-    <div class="card"><h2>${f.persona ? esc(f.persona) : "Todos"} <span>${lista.length} registros · ${nRev} para revisar</span></h2>${filas || `<p class="vacio">No hay registros con estos filtros.</p>`}</div>`;
+    <div class="grid2" style="margin-bottom:12px">${Object.entries(personas).sort((a, b) => b[1].n - a[1].n).map(([nom, p]) =>
+      `<button class="per ${f.persona === nom ? "on" : ""}" data-per="${esc(nom)}"><b>${esc(nom)}</b><small>${p.ventas} ventas · ${p.n} acciones</small>${p.rev ? `<small style="color:var(--am2)">${p.rev} por cuadrar</small>` : ""}</button>`).join("") || `<p class="vacio">Sin actividad en este periodo.</p>`}</div>
+    <div class="card"><h2>${f.persona ? esc(f.persona) : "Todos"} <span>${lista.length} registros</span></h2>${filas || `<p class="vacio">No hay registros con estos filtros.</p>`}</div>
+    <p class="nota" style="text-align:center">Qué se muestra y de quién lo eliges en Ajustes (el engranaje).</p>`;
 }
 function vCaja(d) {
   const c = d.caja || {};
   const dif = c.diferencia == null ? `<span class="pill am">Sin cerrar</span>` : (c.diferencia === 0 ? `<span class="pill">Cuadra</span>` : `<span class="pill rd">${c.diferencia > 0 ? "Sobran " + clp(c.diferencia) : "Faltan " + clp(-c.diferencia)}</span>`);
   const mov = d.movimientos || [], caj = d.cajon || [], manual = caj.filter(x => x.manual).length;
-  return `<div class="card"><h2>Efectivo de caja hoy ${dif}</h2>
+  return `<button class="mas" data-ir="hoy" style="text-align:left;padding:0 0 12px">‹ Volver a Inicio</button><div class="card"><h2>Efectivo de caja hoy ${dif}</h2>
       <div class="kv"><span>Quedó del día anterior</span><span>${clp(c.fondo)}</span></div>
       <div class="kv"><span>+ Efectivo recibido</span><span>${clp(c.recibido)}</span></div>
       <div class="kv"><span>− Vueltos</span><span>${clp(c.vueltos)}</span></div>
@@ -486,23 +727,146 @@ function vCaja(d) {
     <div class="card"><h2>Retiros e ingresos <span>${mov.length}</span></h2>${mov.map(m => `<div class="li"><div class="h">${esc(m.hora)}</div><div class="m">${esc(m.tipo)} · ${esc(m.motivo)}<small>${esc(m.usuario)}${m.anulado ? " · ANULADO" : ""}</small></div><div class="v" style="${m.anulado ? "text-decoration:line-through;color:var(--sub)" : ""}">${m.tipo === "Retiro" ? "−" : "+"}${clp(m.monto)}</div></div>`).join("") || `<p class="vacio">Sin retiros ni ingresos hoy.</p>`}</div>
     <div class="card"><h2>Aperturas del cajón <span>${manual ? `<span class="pill am">${manual} a mano</span>` : `${caj.length}`}</span></h2>${caj.slice().reverse().map(x => `<div class="li"><div class="h">${esc(x.hora)}</div><div class="m">${esc(x.usuario)}<small>${esc(x.motivo)}</small></div>${x.manual ? `<span class="pill am">A mano</span>` : ""}</div>`).join("") || `<p class="vacio">El cajón no se ha abierto hoy.</p>`}</div>`;
 }
-function vStock(d) {
-  const a = d.alertas || {};
-  const sec = (tit, l, fn, tono) => `<div class="card"><h2>${tit} <span>${l.length ? `<span class="pill ${tono}">${l.length}</span>` : "0"}</span></h2>${l.map(fn).join("") || `<p class="vacio">Nada por ahora.</p>`}</div>`;
-  return sec("Vencidos con stock", a.vencidos || [], x => `<div class="li"><div class="m">${esc(x.nombre)}<small>venció el ${fechaCorta(x.vence)} · ${x.stock} u</small></div><span class="pill rd">hace ${-x.dias} d</span></div>`, "rd")
-    + sec("Por vencer", a.por_vencer || [], x => `<div class="li"><div class="m">${esc(x.nombre)}<small>vence el ${fechaCorta(x.vence)} · ${x.stock} u</small></div><span class="pill am">${x.dias === 0 ? "hoy" : x.dias + " d"}</span></div>`, "am")
-    + sec("Stock bajo", a.stock_bajo || [], x => `<div class="li"><div class="m">${esc(x.nombre)}<small>aviso en ${x.minimo} u</small></div><div class="v" style="color:var(--cl)">${x.stock} u</div></div>`, "am");
+/* ---------------- inventario (se puede modificar) ---------------- */
+const FALTA_SQL = "Falta actualizar Supabase: corre de nuevo supabase.sql en el SQL Editor.";
+const faltaTabla = err => /404|PGRST|respondió 40[134]/.test(err.message);
+async function cargarInv() {
+  if (st.demo) return;
+  try {
+    const cab = await api("/rest/v1/inventario_local?select=local_id,actualizado");
+    for (const c of cab) if (st.inv[c.local_id]?.actualizado !== c.actualizado) {       // solo se baja si cambió
+      const f = await api(`/rest/v1/inventario_local?local_id=eq.${c.local_id}&select=datos,actualizado`);
+      if (f[0]) st.inv[c.local_id] = { actualizado: f[0].actualizado, productos: f[0].datos.productos || [] };
+    }
+    st.invError = "";
+  } catch (err) { if (err.message === "login") throw err; st.invError = faltaTabla(err) ? FALTA_SQL : esRed(err) ? "Sin internet o la nube no responde" : err.message; }
 }
+const dias = v => v ? Math.round((new Date(v + "T12:00:00") - new Date(hoyIso() + "T12:00:00")) / 864e5) : null;
+const estProd = p => { const d = p.stock > 0 ? dias(p.vence) : null; return { vencido: d != null && d < 0, porVencer: d != null && d >= 0 && d <= 30, bajo: !!p.stock_minimo && p.stock <= p.stock_minimo, sin: p.stock <= 0, d }; };
+const limpio = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const PASA = { todos: () => true, alertas: e => e.vencido || e.porVencer || e.bajo, vencer: e => e.vencido || e.porVencer, bajo: e => e.bajo, sin: e => e.sin };
+function filasInv() {
+  const q = limpio(st.iq).split(/\s+/).filter(Boolean), out = [];
+  for (const l of cuales()) for (const p of st.inv[l]?.productos || []) {
+    const e = estProd(p), t = limpio([p.nombre, p.sku, p.codigo_barras, p.categoria, p.marca].join(" "));
+    if (PASA[st.ifil](e) && q.every(x => t.includes(x))) out.push({ l, p, e });
+  }
+  return out.sort((a, b) => (st.ifil === "vencer" ? (a.e.d ?? 1e9) - (b.e.d ?? 1e9) : 0) || a.p.nombre.localeCompare(b.p.nombre, "es"));
+}
+function listaInv() {
+  const f = filasInv();
+  return `<div class="card"><h2>${f.length} producto${f.length === 1 ? "" : "s"} <span>toca uno para modificarlo</span></h2>${f.slice(0, st.iver).map(({ l, p, e }) =>
+    `<button class="prod" data-prod="${l}|${esc(p.sku)}"><div class="m">${esc(p.nombre)}<small>${pillLocal(l)} ${esc(p.categoria || "Sin categoría")}${e.d != null && (e.vencido || e.porVencer) ? ` · <b style="color:var(${e.vencido ? "--rd2" : "--am2"})">${e.vencido ? "venció" : "vence"} ${fechaCorta(p.vence)}</b>` : ""}</small></div>
+      <div class="v">${clp(p.precio)}<small style="color:var(${e.sin ? "--rd2" : e.bajo ? "--am2" : "--sub"})">${e.sin ? "Sin stock" : "Stock " + esc(p.texto)}</small></div></button>`).join("") || `<p class="vacio">No hay productos con ese filtro.</p>`}
+    ${f.length > st.iver ? `<button class="mas" data-imas="1">Ver más</button>` : ""}</div>`;
+}
+function vInventario() {
+  let h = "";
+  if (st.invError) h += `<div class="aviso rd">${esc(st.invError)}</div>`;
+  for (const l of cuales()) if (!st.inv[l] && !st.invError) h += `<div class="aviso">${LOCALES[l].n}: su computador todavía no envía el inventario. Necesita la versión nueva del sistema y tener activada la app del celular.</div>`;
+  const cu = k => cuales().reduce((a, l) => a + (st.inv[l]?.productos || []).filter(p => PASA[k](estProd(p))).length, 0);
+  return h + `<input class="busca" id="busca-i" type="search" placeholder="Nombre, SKU o código de barras" value="${esc(st.iq)}" autocomplete="off">
+    <div class="scroll">${[["todos", "Todos"], ["alertas", "Con alerta"], ["vencer", "Vencen"], ["bajo", "Stock bajo"], ["sin", "Sin stock"]].map(([k, t]) => `<button class="f ${st.ifil === k ? "on" : ""}" data-ifil="${k}">${t} ${cu(k)}</button>`).join("")}</div>
+    <div id="lista-i">${listaInv()}</div>`;
+}
+let hoja = null;                 // {l, p} del producto abierto
+const cerrarHoja = () => { hoja = null; $("#hoja").classList.remove("on"); };
+function abrirHoja(l, sku) {
+  const p = (st.inv[l]?.productos || []).find(x => x.sku === sku); if (!p) return;
+  hoja = { l, p };
+  const un = p.tipo === "Granel" ? "kilos, ej: 3,5" : p.tipo === "Pack" ? `packs, o sueltas: 9 ${p.contenido_en || "un"}` : "unidades";
+  const campo = (id, t, v, tipo = "decimal") => `<div><label class="c" for="h-${id}">${t}</label><input class="in" id="h-${id}" inputmode="${tipo}" autocomplete="off" value="${esc(v ?? "")}"></div>`;
+  $("#hoja > div").innerHTML = `<div style="display:flex;gap:12px;align-items:flex-start"><div style="flex:1"><h3>${esc(p.nombre)}</h3><small style="color:var(--sub)"><span class="pill ${LOCALES[l].p}">${LOCALES[l].n}</span> ${esc(p.sku)}${p.impuesto?.startsWith("Exento") ? " · sin IVA ni boleta" : ""}</small></div>
+      <button class="btn sec" data-hoja="cerrar" style="width:auto;padding:0 16px;margin:0;min-height:42px">Cerrar</button></div>
+    <div class="card"><h2>Stock <span>en el sistema: ${esc(p.texto)}</span></h2><div class="par">${campo("contado", `Hay de verdad (${un})`, "", "text")}<button class="btn" data-hoja="stock">Corregir stock</button></div><div class="res" id="r-stock" role="status"></div></div>
+    <div class="card"><h2>Vencimiento <span>${p.vence ? "vence " + fechaCorta(p.vence) + "/" + p.vence.slice(0, 4) : "sin fecha"}</span></h2><div class="par"><div><label class="c" for="h-fecha">Fecha nueva</label><input class="in" id="h-fecha" type="date"></div>${campo("cuantos", "A cuántos (vacío = todos)", "", "text")}</div>
+      <button class="btn" data-hoja="vencimiento">Poner fecha</button><div class="res" id="r-vencimiento" role="status"></div></div>
+    <div class="card"><h2>Datos y precio</h2><label class="c" for="h-nombre" style="margin-top:0">Nombre</label><input class="in" id="h-nombre" value="${esc(p.nombre)}">
+      <div class="par">${campo("precio", "Precio" + ({ Granel: " por kilo", Pack: " por pack" }[p.tipo] || ""), p.precio)}${campo("costo", "Costo", p.costo)}${campo("descuento_pct", "Descuento %", p.descuento_pct)}${campo("stock_minimo", "Avisar si quedan", p.stock_minimo)}</div>
+      <label class="c" for="h-categoria">Categoría</label><input class="in" id="h-categoria" list="cats" value="${esc(p.categoria || "")}"><datalist id="cats">${[...new Set((st.inv[l].productos).map(x => x.categoria).filter(Boolean))].map(c => `<option value="${esc(c)}">`).join("")}</datalist>
+      <button class="btn" data-hoja="producto">Guardar cambios</button><div class="res" id="r-producto" role="status"></div></div>`;
+  $("#hoja").classList.add("on"); $("#hoja > div").scrollTop = 0;
+}
+const numero = s => { s = String(s).trim().replace(/[$\s]/g, ""); if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ""); return /^\d+([.,]\d+)?$/.test(s) ? Number(s.replace(",", ".")) : NaN; };
+async function accionHoja(que, boton) {
+  if (que === "cerrar") return cerrarHoja();
+  const { l, p } = hoja, r = $("#r-" + que), di = (t, c = "") => { if (r.isConnected) { r.textContent = t; r.className = "res " + c; } };
+  let datos;
+  if (que === "stock") {
+    const v = $("#h-contado").value.trim(); if (!v) return di("Escribe cuánto hay de verdad", "mal");
+    datos = { sku: p.sku, antes: p.stock, contado: v };
+  } else if (que === "vencimiento") {
+    const f = $("#h-fecha").value; if (!f) return di("Elige la fecha", "mal");
+    datos = { sku: p.sku, fecha: f, cantidad: $("#h-cuantos").value.trim() };
+  } else {
+    const cambios = {}, antes = {};
+    for (const k of ["nombre", "categoria", "precio", "costo", "descuento_pct", "stock_minimo"]) {
+      const texto = ["nombre", "categoria"].includes(k), v = texto ? $("#h-" + k).value.trim() : numero($("#h-" + k).value || "0");
+      if (!texto && Number.isNaN(v)) return di("Revisa los números", "mal");
+      if (String(v) !== String(p[k] ?? "")) { cambios[k] = v; antes[k] = p[k]; }
+    }
+    if (!Object.keys(cambios).length) return di("No cambiaste nada", "mal");
+    if (cambios.nombre === "" || cambios.precio === 0) return di("Falta el nombre o el precio", "mal");
+    datos = { sku: p.sku, cambios, antes };
+  }
+  boton.disabled = true; boton.style.opacity = .5; di("Enviando…");
+  try {
+    const [o] = await mandar([{ local_id: l, tipo: que, datos }]);
+    di("Enviado. Esperando al computador del local…");
+    const fin = await esperar(o.id);
+    if (!fin) di("El computador no ha contestado (¿apagado?). Se aplicará cuando se conecte, si es antes de 24 horas. Míralo en Mensajes.");
+    else { di((fin.estado === "hecha" ? "✓ " : "") + fin.respuesta, fin.estado === "hecha" ? "ok" : "mal"); if (fin.estado === "hecha") setTimeout(() => cargarInv().then(pintarSuave, () => {}), 11000); }
+    if (fin?.estado === "hecha") { if (que === "producto") Object.assign(p, datos.cambios); if (que === "vencimiento") p.vence = datos.fecha; if (st.demo && que === "stock") { p.stock = numero(datos.contado) || 0; p.texto = datos.contado; } pintar(); }
+  } catch (err) { di(err.message === "login" ? "Tu sesión terminó: vuelve a entrar" : esRed(err) ? "Sin internet: no se envió" : faltaTabla(err) ? FALTA_SQL : err.message, "mal"); }
+  boton.disabled = false; boton.style.opacity = "";
+}
+/* ---------------- mensajes y órdenes al computador ---------------- */
+async function mandar(ordenes) {
+  if (st.demo) { const f = ordenes.map((o, i) => Object.assign({ id: "demo" + Date.now() + i, estado: "pendiente", creado: new Date().toISOString() }, o)); st.ord = [...f, ...st.ord]; return f; }
+  return api("/rest/v1/ordenes", "POST", ordenes);
+}
+async function esperar(id) {
+  for (let i = 0; i < 15; i++) {
+    await new Promise(r => setTimeout(r, st.demo ? 700 : 3000));
+    if (st.demo) { const o = st.ord.find(x => x.id === id); o.estado = "hecha"; o.respuesta = "Cambio aplicado (demostración)"; return o; }
+    const f = await api(`/rest/v1/ordenes?id=eq.${id}&select=estado,respuesta`);
+    if (f[0] && f[0].estado !== "pendiente") return f[0];
+  }
+  return null;
+}
+async function cargarOrd() {
+  if (st.demo) return;
+  try { st.ord = await api("/rest/v1/ordenes?select=*&order=creado.desc&limit=60"); st.ordError = ""; }
+  catch (err) { if (err.message === "login") throw err; st.ordError = faltaTabla(err) ? FALTA_SQL : esRed(err) ? "Sin internet o la nube no responde" : err.message; }
+}
+const ESTADO = { pendiente: ["am", "Esperando al computador"], recibida: ["am", "En pantalla, sin leer"], leida: ["", "Leído"], hecha: ["", "Aplicado"], rechazada: ["rd", "No se aplicó"] };
+function vMensajes() {
+  const f = st.ord.filter(o => !st.local || o.local_id === st.local), a = st.local ? LOCALES[st.local].n : "los dos locales";
+  const que = o => o.tipo === "mensaje" ? esc(o.datos.texto) : { producto: "Cambio de datos", stock: "Corrección de stock", vencimiento: "Fecha de vencimiento" }[o.tipo] + " · " + esc((st.inv[o.local_id]?.productos || []).find(p => p.sku === o.datos.sku)?.nombre || o.datos.sku);
+  return (st.ordError ? `<div class="aviso rd">${esc(st.ordError)}</div>` : "") + `<div class="card"><h2>Mensaje a ${a}</h2>
+      <textarea class="in" id="msg" maxlength="500" placeholder="Aparece en la pantalla del computador">${esc(st.msg)}</textarea>
+      <div class="scroll" style="margin-top:10px">${["Llámame, por favor", "Cierren la caja", "Llega un proveedor, recíbanlo", "Revisen los vencimientos"].map(t => `<button class="f" data-rapido="${t}">${t}</button>`).join("")}</div>
+      <button class="btn" id="enviar-msg" style="margin-top:4px">Enviar a ${a}</button><div class="res" id="r-msg" role="status"></div></div>
+    <div class="card"><h2>Lo que has enviado</h2>${f.map(o => { const [c, t] = ESTADO[o.estado] || ["am", o.estado], d = new Date(o.creado); return `<div class="li"><div class="h">${iso(d) === hoyIso() ? d.toTimeString().slice(0, 5) : fechaCorta(iso(d))}</div><div class="m">${que(o)}<small>${pillLocal(o.local_id)} ${esc(o.respuesta || "")}</small></div><span class="pill ${c}" style="flex:none;align-self:flex-start">${t}</span></div>`; }).join("") || `<p class="vacio">Todavía no envías nada.</p>`}</div>`;
+}
+async function enviarMensaje(boton) {
+  const texto = st.msg.trim(), di = (t, c = "") => { const r = $("#r-msg"); if (r) { r.textContent = t; r.className = "res " + c; } };
+  if (!texto) return di("Escribe el mensaje", "mal");
+  boton.disabled = true;
+  try { await mandar(cuales().map(l => ({ local_id: l, tipo: "mensaje", datos: { texto } }))); st.msg = ""; await cargarOrd(); pintar(); di("✓ Enviado", "ok"); }
+  catch (err) { boton.disabled = false; di(esRed(err) ? "Sin internet: no se envió" : faltaTabla(err) ? FALTA_SQL : err.message, "mal"); }
+}
+setInterval(() => { if (!document.hidden && st.vista === "mensajes" && !st.demo && st.ses) cargarOrd().then(pintarSuave, () => {}); }, 8000);
 function vAjustes() {
   const tema = st.datos?.ntfy_tema || "";
-  return `<div class="card"><h2>Cuenta</h2><div class="kv"><span>Conectado a</span><span style="overflow-wrap:anywhere;text-align:right">${st.demo ? "Demostración" : esc(st.cfg?.url || "-")}</span></div>
+  return ajustesAvisos() + `<div class="card"><h2>Avisos al instante</h2><p style="margin:0;font-size:15px">1. Instala <b>ntfy</b> desde la App Store (gratis).<br>2. Toca <b>+</b> y escribe este canal:</p>
+      <p style="font:600 17px/1.3 ui-monospace,Menlo,monospace;background:var(--ol-s);color:var(--ol2);border-radius:12px;padding:12px;margin:10px 0;overflow-wrap:anywhere">${esc(tema || "(se define en el computador: Ajustes › App del celular)")}</p>
+      ${tema ? `<button class="btn sec" id="copiar" style="margin-top:0">Copiar canal</button>` : ""}<p class="nota">3. Permite las notificaciones. Más arriba eliges qué avisos llegan.</p></div>
+    <div class="card"><h2>Cuenta</h2><div class="kv"><span>Conectado a</span><span style="overflow-wrap:anywhere;text-align:right">${st.demo ? "Demostración" : esc(st.cfg?.url || "-")}</span></div>
       <div class="kv"><span>Usuario</span><span>${st.demo ? "-" : esc(st.ses?.correo || "-")}</span></div>
       <button class="btn sec" id="salir">${st.demo ? "Salir de la demostración" : "Cerrar sesión"}</button></div>
-    <div class="card"><h2>Avisos al instante</h2><p style="margin:0;font-size:15px">1. Instala <b>ntfy</b> desde la App Store (gratis).<br>2. Toca <b>+</b> y escribe este canal:</p>
-      <p style="font:600 17px/1.3 ui-monospace,Menlo,monospace;background:var(--ol-s);color:var(--ol2);border-radius:12px;padding:12px;margin:10px 0;overflow-wrap:anywhere">${esc(tema || "(se define en el computador: Ajustes › App del celular)")}</p>
-      ${tema ? `<button class="btn sec" id="copiar" style="margin-top:0">Copiar canal</button>` : ""}<p class="nota">3. Permite las notificaciones. Te llega un aviso cuando abren el cajón a mano, anulan una venta, retiran plata, el cierre no cuadra o alguien se equivoca de clave.</p></div>
     ${enApp ? "" : `<div class="card"><h2>Tener la app en el inicio</h2><p class="nota" style="margin:0">En Safari toca <b>Compartir</b> (cuadrado con flecha) › <b>Agregar a pantalla de inicio</b>. Queda con el ícono de Los Olivos y se abre como app.</p></div>`}
-    <p class="nota" style="text-align:center">Solo lectura: desde aquí no se puede cambiar nada del local.</p>`;
+    <p class="nota" style="text-align:center">Los cambios de inventario que haces aquí quedan a tu nombre en Administración › Modificaciones del computador.</p>`;
 }
 function vEntrar() {
   const paso2 = !!st.cfg;
@@ -525,6 +889,9 @@ function pintar() {
   $("#tabs").style.display = dentro ? "" : "none";
   $("#recargar").style.display = dentro ? "" : "none";
   $("#btn-ajustes").style.display = dentro ? "" : "none";
+  $("#locales").style.display = dentro ? "" : "none";
+  document.documentElement.style.setProperty("--hd", !dentro ? "#5C6B2E" : st.local ? LOCALES[st.local].c : "#2E2117");
+  document.querySelectorAll("#locales button").forEach(b => { b.classList.toggle("on", b.dataset.loc === st.local); b.setAttribute("aria-pressed", b.dataset.loc === st.local); });
   if (!dentro) {
     $("#estado").textContent = "Inicia sesión";
     if (!$("#f-entrar")) $("#app").innerHTML = vEntrar();   // si ya está, no se toca: así no se borra lo escrito
@@ -533,19 +900,20 @@ function pintar() {
   const [txt, malo] = estadoTexto();
   $("#estado").textContent = (malo ? "⚠ " : "● ") + txt;
   $("#tit").textContent = st.vista === "ajustes" ? "Ajustes" : "Los Olivos";
-  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === st.vista));
-  const rev = st.act.filter(a => a.dia === hoyIso() && esRevisar(a)).length;
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === (st.vista === "caja" ? "hoy" : st.vista)));
+  const rev = cuales().reduce((a, l) => a + pendientes(l).length, 0);
   const tb = document.querySelector('#tabs [data-v="actividad"]'); tb.querySelector(".bd")?.remove();
   if (rev) tb.insertAdjacentHTML("beforeend", `<span class="bd">${rev > 99 ? "99+" : rev}</span>`);
   const d = st.datos;
   let html = "";
-  if (!d && st.vista !== "ajustes" && st.vista !== "actividad" && st.vista !== "finanzas") html = `<div class="aviso">Todavía no llegan datos del local. Revisa en el computador de ventas: Administración › Ajustes › App del celular › «Probar y subir ahora».</div>`;
+  if (!d && ["hoy", "caja"].includes(st.vista)) html = `<div class="aviso">Todavía no llegan datos del local. Revisa en el computador de ventas: Administración › Ajustes › App del celular › «Probar y subir ahora».</div>`;
   else if (st.vista === "actividad") html = vActividad();
   else if (st.vista === "finanzas") html = vFinanzas();
-  else if (st.vista === "caja") html = vCaja(d);
-  else if (st.vista === "stock") html = vStock(d);
+  else if (st.vista === "caja" && st.local) html = vCaja(d);
+  else if (st.vista === "inventario") html = vInventario();
+  else if (st.vista === "mensajes") html = vMensajes();
   else if (st.vista === "ajustes") html = vAjustes();
-  else html = vHoy(d);
+  else html = st.local ? vHoy(d) : vDos();
   if (malo && !st.demo && st.vista !== "ajustes") html = `<div class="aviso ${st.error ? "rd" : ""}">${esc(txt)}. ${st.error ? "Se reintenta solo." : "¿El computador de ventas está apagado o sin internet?"}</div>` + html;
   $("#app").innerHTML = html;
 }
@@ -555,25 +923,44 @@ function ir(v) {
   st.vista = v; if (location.hash.slice(1) !== v) history.replaceState(null, "", "#" + v);
   if (v === "finanzas" && st.finCargado !== st.fin.modo + st.fin.dia + st.fin.rango + st.fin.local) { cambiarFin({}); scrollTo(0, 0); return; }
   pintar(); scrollTo(0, 0);
+  if (v === "inventario") cargarInv().then(pintarSuave, () => {});
+  if (v === "ajustes" && !st.demo) cargarPersonas().then(pintarSuave, () => {});
+  if (v === "mensajes") cargarOrd().then(pintarSuave, () => {});
 }
 document.addEventListener("click", async e => {
+  if (e.target.id === "hoja") return cerrarHoja();
   const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.loc != null) { st.local = t.dataset.loc; guardar("lo_local", st.local); st.f.persona = ""; st.iver = 60; elegir(); return ir(st.vista); }
+  if (t.dataset.ir === "porcuadrar") { st.f.modo = "revisar"; return ir("actividad"); }
+  if (t.dataset.modo) { st.f.modo = t.dataset.modo; guardar("lo_filtros", st.f); return pintarYa(); }
+  if (t.dataset.marca) return marcar([t.dataset.id], t.dataset.marca);
+  if (t.dataset.todas) return marcar(t.dataset.todas === "stock" ? cuales().flatMap(alertasStock).map(x => x.id) : cuales().flatMap(pendientes).map(claveAct), t.dataset.todas === "stock" ? "eliminado" : "cuadrado");
+  if (t.dataset.quitarev) return desmarcar([t.dataset.quitarev]);
+  if (t.dataset.deshacer) return ultimas.length && desmarcar(ultimas);
+  if (t.dataset.ocultos) { st.ocultos = !st.ocultos; await cargarAct().catch(() => {}); return pintar(); }
+  if (t.dataset.ptipo) { const k = t.dataset.ptipo; st.pref.tipos[k] = !muestra(k); return guardarPref(true); }
+  if (t.dataset.pper) { const k = norm(t.dataset.pper), s = st.pref.silenciados; st.pref.silenciados = silenc(k) ? s.filter(x => norm(x) !== k) : [...s, t.dataset.pper]; return guardarPref(); }
+  if (t.dataset.paviso) { const k = t.dataset.paviso; st.pref.avisos = Object.assign({}, avisosHoy(), { [k]: !avisosHoy()[k] }); return guardarPref(); }
+  if (t.dataset.ifil) { st.ifil = t.dataset.ifil; st.iver = 60; return pintar(); }
+  if (t.dataset.imas) { st.iver += 100; const y = scrollY; pintar(); return scrollTo(0, y); }
+  if (t.dataset.prod) return abrirHoja(...t.dataset.prod.split("|"));
+  if (t.dataset.hoja) return accionHoja(t.dataset.hoja, t);
+  if (t.dataset.rapido) { st.msg = t.dataset.rapido; return pintar(); }
+  if (t.id === "enviar-msg") return enviarMensaje(t);
   if (t.dataset.v) return ir(t.dataset.v);
   if (t.dataset.ir) return ir(t.dataset.ir);
   if (t.id === "btn-ajustes") return ir("ajustes");
   if (t.id === "recargar") return cargar();
   if (t.dataset.fm) return cambiarFin(t.dataset.fm === "dia" ? { modo: "dia" } : { modo: "rango", rango: t.dataset.fm });
-  if (t.dataset.floc != null) return cambiarFin({ local: t.dataset.floc });
   if (t.dataset.fmov) { const d = new Date(st.fin.dia + "T12:00:00"); d.setDate(d.getDate() + Number(t.dataset.fmov)); const nuevo = iso(d); if (nuevo > hoyIso()) return; return cambiarFin({ dia: nuevo }); }
   if (t.dataset.fabrir) { scrollTo(0, 0); return cambiarFin({ modo: "dia", dia: t.dataset.fabrir }); }
   if (t.dataset.ffil) { st.fin.filtro = t.dataset.ffil; guardar("lo_fin", st.fin); return pintar(); }
   if (t.dataset.vermas) { st.ver[t.dataset.vermas] = true; return pintar(); }
   if (t.dataset.rango) { st.f.rango = t.dataset.rango; guardar("lo_filtros", st.f); try { await cargarAct(); } catch (err) { st.error = err.message; } return pintar(); }
-  if (t.dataset.tog) { st.f[t.dataset.tog] = !st.f[t.dataset.tog]; guardar("lo_filtros", st.f); return pintar(); }
   if (t.dataset.per != null) { st.f.persona = st.f.persona === t.dataset.per ? "" : t.dataset.per; guardar("lo_filtros", st.f); return pintar(); }
-  if (t.id === "demo") { st.demo = true; guardar("lo_demo", true); st.vista = "hoy"; return cargar(); }
+  if (t.id === "demo") { st.demo = true; st.inv = {}; guardar("lo_demo", true); st.vista = "hoy"; return cargar(); }
   if (t.id === "cambiar") { st.cfg = null; guardar("lo_cfg", null); $("#app").innerHTML = ""; return pintar(); }
-  if (t.id === "salir") { if (st.demo) { st.demo = false; guardar("lo_demo", null); st.datos = null; st.act = []; } else { st.ses = null; guardar("lo_ses", null); } st.vista = "hoy"; $("#app").innerHTML = ""; return pintar(); }
+  if (t.id === "salir") { if (st.demo) { st.demo = false; guardar("lo_demo", null); st.datos = null; st.por = {}; st.inv = {}; st.ord = []; st.act = []; } else { st.ses = null; guardar("lo_ses", null); } st.vista = "hoy"; $("#app").innerHTML = ""; return pintar(); }
   if (t.id === "copiar") { try { await navigator.clipboard.writeText(st.datos.ntfy_tema); t.textContent = "Copiado"; } catch (err) { t.textContent = "Mantén presionado el canal para copiarlo"; } }
 });
 document.addEventListener("submit", async e => {
@@ -610,6 +997,12 @@ document.addEventListener("input", e => {
   const pos = e.target.selectionStart, y = scrollY; pintar(); const b = $("#busca-v"); b.focus({ preventScroll: true }); scrollTo(0, y); try { b.setSelectionRange(pos, pos); } catch (x) {}
 });
 document.addEventListener("input", e => {
+  if (e.target.id === "msg") st.msg = e.target.value;
+  if (e.target.id !== "busca-i") return;
+  st.iq = e.target.value; st.iver = 60;
+  const pos = e.target.selectionStart; $("#lista-i").innerHTML = listaInv(); const b = $("#busca-i"); try { b.setSelectionRange(pos, pos); } catch (x) {}
+});
+document.addEventListener("input", e => {
   if (e.target.id !== "busca") return;
   st.f.texto = e.target.value; guardar("lo_filtros", st.f);
   const pos = e.target.selectionStart; pintar(); const b = $("#busca"); b.focus(); try { b.setSelectionRange(pos, pos); } catch (x) {}
@@ -618,7 +1011,7 @@ document.addEventListener("input", e => {
   if (["url", "apikey", "correo"].includes(e.target.id)) { st.borrador[e.target.id] = e.target.value.trim(); guardar("lo_borrador", st.borrador); }
   if (e.target.id && $("#err")) $("#err").textContent = "";
 });
-addEventListener("hashchange", () => { const v = location.hash.slice(1); if (v && v !== st.vista && ["hoy", "actividad", "finanzas", "caja", "stock", "ajustes"].includes(v)) { st.vista = v; pintar(); } });
+addEventListener("hashchange", () => { const v = location.hash.slice(1); if (v && v !== st.vista && VISTAS.includes(v)) ir(v); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) cargar(); });
 setInterval(() => { if (!document.hidden) cargar(); }, 60000);
 addEventListener("claude:export", e => e.detail?.setRows?.("#app", st.vista === "finanzas" && st.fin.modo === "dia" && st.finDatos
@@ -626,7 +1019,31 @@ addEventListener("claude:export", e => e.detail?.setRows?.("#app", st.vista === 
   : st.act.map(a => ({ Fecha: a.fecha, Persona: a.usuario, "Qué hizo": a.accion, Detalle: a.detalle, Resultado: a.resultado }))));
 
 /* ---------------- demostración ---------------- */
-function demoDatos() {
+function demoDatos(l) {
+  const d = demoBoti(); if (l === "botilleria") return d;
+  const k = .82, por = x => Math.round(x * k / 10) * 10;
+  const nom = x => ({ "Juana Pérez": "Carolina Díaz", "Pedro Soto": "Luis Rojas" }[x] || x);
+  Object.assign(d.hoy, { ventas: 61, total: por(d.hoy.total), margen: por(d.hoy.margen), ticket: por(d.hoy.total / 61), variacion: 4 });
+  for (const p of [...d.pagos, ...d.historial, ...d.ultimas_ventas]) p.total = por(p.total);
+  for (const v of d.vendedores) Object.assign(v, { total: por(v.total), vendedor: nom(v.vendedor) });
+  for (const v of [...d.ultimas_ventas, ...d.movimientos, ...d.cajon]) { if (v.vendedor) v.vendedor = nom(v.vendedor); if (v.usuario) v.usuario = nom(v.usuario); }
+  d.turno.vendedor = "Carolina Díaz"; d.caja.esperado = 48200;
+  d.alertas = { vencidos: [], por_vencer: [{ nombre: "Yogurt frutilla 1 L", stock: 6, vence: masDias(3), dias: 3 }], stock_bajo: [{ nombre: "Leche entera 1 L", stock: 4, minimo: 12 }] };
+  return d;
+}
+function demoInv() {
+  const p = (sku, nombre, categoria, precio, costo, stock, minimo, vence, x = {}) => Object.assign({ sku, nombre, categoria, precio, costo, stock, stock_minimo: minimo, vence, descuento_pct: 0, tipo: "Unitario", impuesto: "Con IVA", codigo_barras: "78" + sku.replace(/\D/g, "").padStart(11, "0"), texto: String(stock) }, x);
+  const act = new Date(Date.now() - 60000).toISOString();
+  return { minimarket: { actualizado: act, productos: [
+    p("P-000001", "Marraqueta", "Panadería", 2290, 1300, 12.5, 3, null, { tipo: "Granel", texto: "12,5 kg" }), p("P-000002", "Leche entera 1 L", "Lácteos", 1250, 800, 4, 12, masDias(20)),
+    p("P-000003", "Yogurt frutilla 1 L", "Lácteos", 1990, 1200, 6, 4, masDias(3)), p("P-000004", "Coca-Cola 1,5 L", "Bebidas", 2190, 1300, 36, 12, masDias(120)),
+    p("P-000005", "Six pack Cristal 470 ml", "Cervezas", 5490, 3300, 8.5, 2, null, { tipo: "Pack", contenido: 6, contenido_en: "un", texto: "8 packs + 3 un" }),
+    p("P-000006", "Lucky Strike 20", "Cigarrillos", 4700, 4200, 30, 10, null, { impuesto: "Exento (cigarrillos)" }), p("P-000007", "Detergente líquido 3 L", "Aseo", 6990, 4200, 0, 2, null)] },
+    botilleria: { actualizado: act, productos: [
+    p("B-000001", "Pisco Mistral 35° 1 L", "Piscos", 7990, 5200, 3, 6, null), p("B-000002", "Hielo 2 kg", "Hielo", 1990, 900, 2, 10, null),
+    p("B-000003", "Cerveza Kunstmann Torobayo 330", "Cervezas", 1790, 1050, 18, 12, masDias(4)), p("B-000004", "Ron Havana Club 3 años", "Ron", 8990, 6100, 9, 3, null)] } };
+}
+function demoBoti() {
   const h = [], base = [182000, 154000, 98000, 121000, 143000, 236000, 268000, 176000, 149000, 104000, 117000, 158000, 241000, 0];
   for (let i = 13; i >= 0; i--) h.push({ fecha: masDias(-i), ventas: Math.round(base[13 - i] / 5200), total: base[13 - i] });
   h[13].total = 147450; h[13].ventas = 37;
@@ -651,11 +1068,11 @@ function demoDatos() {
                stock_bajo: [{ nombre: "Hielo 2 kg", stock: 2, minimo: 10 }, { nombre: "Pisco Mistral 35° 1L", stock: 3, minimo: 6 }, { nombre: "Coca-Cola 1.5 L", stock: 5, minimo: 12 }] },
   };
 }
-function demoFin() {
-  const vend = ["Juana Pérez", "Pedro Soto"], MP = "Mercado Pago";
+function demoFin(l) {
+  const vend = l === "minimarket" ? ["Carolina Díaz", "Luis Rojas"] : ["Juana Pérez", "Pedro Soto"], MP = "Mercado Pago";
   const sem = s => { let x = 0; for (const ch of s) x = (x * 31 + ch.charCodeAt(0)) % 100000; return () => (x = (x * 9301 + 49297) % 233280) / 233280; };
   function dia(d) {
-    const r = sem(d), nV = d === hoyIso() ? 37 : 25 + Math.floor(r() * 30), ventas = [];
+    const r = sem(d + (l === "minimarket" ? "m" : "")), nV = d === hoyIso() ? 37 : 25 + Math.floor(r() * 30), ventas = [];
     let bol = 48000 + Math.floor((new Date(d) - new Date("2026-01-01")) / 864e5) * 45;
     for (let i = 0; i < nV; i++) {
       const total = Math.round((1990 + r() * 22000) / 10) * 10, u = r(), medio = u < .58 ? MP : u < .95 ? "Efectivo" : "Transferencia";
@@ -728,7 +1145,7 @@ function demoAct() {
     [ayer, "21:58", "Juana Pérez", "Ventas", "Anuló una venta", "Venta N° 271 · motivo: se cobró dos veces"],
     [ayer, "18:30", "Pedro Soto", "Caja", "Vació la boleta (venta descartada)", "2× Cerveza Cristal lata 470 · total $2.380"],
   ];
-  return filas.map((f, i) => ({ id: 1000 - i, dia: f[0], fecha: `${f[0]} ${f[1]}:00`, usuario: f[2], categoria: f[3], accion: f[4], detalle: f[5], resultado: f[6] || "OK", area: "Ventas" }))
+  return filas.map((f, i) => ({ id: (i % 3 === 1 ? 1e12 : 0) + 1000 - i, dia: f[0], fecha: `${f[0]} ${f[1]}:00`, usuario: f[2], categoria: f[3], accion: f[4], detalle: f[5], resultado: f[6] || "OK", area: "Ventas" }))
     .filter(a => { const [d1, d2] = rango(); return a.dia >= d1 && a.dia <= d2; });
 }
 
